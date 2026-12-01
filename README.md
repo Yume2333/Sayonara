@@ -47,6 +47,19 @@ python3 tools/adieu_script.py --adieu build/adieu-reference/target/debug/adieu
 `build/script/{cn,jp}/` 保存两版字节码和反汇编；`build/script/verification.json` 保存比对结果。
 反汇编器补丁用私用区字符保存中文原始字节，重新汇编时恢复原字节，以免按 Shift-JIS 误解码。
 
+### 生成 Markdown 小说（暂定编排）
+
+```bash
+# 在重新提取两版剧本后执行
+python3 tools/adieu_novel.py              # -> novel/
+# 如需查看汉化 PDT：先运行 cn-archive，安装 Pillow
+python3 tools/adieu_tools.py pdt --out build/cn_pdt build/cn_archive/resources/PDT/*.pdt
+```
+
+[分章目录](novel/README.md) · [全文](novel/full.md) · [附录](novel/chapters/appendix.md) · [覆盖报告](novel/verification.json)
+
+编排工具核对场景 020 的日中跨场景转移序列及其静态场景集合，再按汉化字节码模拟条件、选项和调用。攻略的第六天无地点选项、第九天五个角色入口，以及第十至十一天的路线和共通研究室结构均可与 020 的调度对照。默认分别从两种通关标志状态搜索，每种最多 250,000 个事件（`--max-events 0` 不限）。地图点击、计时界面、状态合并和图片裁切是近似模拟，未与实机逐条核验；附录中的未定位消息及选项不是已证实的死代码。未定位的选项保留原文，不捏造目标。43 张汉化 PDT 的人工转写见 `data/cn_image_text.json`；尚未完成逐行复核、原版图片 OCR 和全部显示位置核验。
+
 ## 已验证的事实
 
 ### 汉化字码的解码规则

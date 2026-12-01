@@ -1,0 +1,323 @@
+"""Compile the authoritative localized scripts into linked Markdown chapters."""
+from collections import Counter, defaultdict
+from itertools import islice
+import json
+from pathlib import Path
+import re
+
+from adieu_flow import Program, State, walk
+from adieu_script import GAME, ChineseArchive
+
+
+ROOT = Path(__file__).resolve().parent.parent
+ROUTES = ('睦月', '望美', '真昼', '御幸', '羽由')
+FRONT = """# 对你说再见 ～comment te dire adieu～
+
+本文由 1.01 汉化包的剧本生成。章节按分支编排，不代表一次游玩能顺次经过所有小节。分支中重用的场景用链接指回第一次排入的正文；场景内可由不同条件触发的文字按指令位置排列。
+
+汉化版 011 跳过原版姓名输入，保存 `aaaa`／`bbbb` 作为占位。正文的姓名变量采用原版默认名「人見広介」。保留汉化原有用字、标点和缺漏；452/2 的日文对白在汉化包中为空，不补译。空消息只留下源码标记。
+
+本作含令人不适的描写。本版是暂定编排：步进器以两种通关标志模拟字节码，但没有与实机逐条核对；如设定了搜索上限，后到的分支可能尚未展开。未定位的剧本、图片转写、系统资料及原版主题歌见附录；「未定位」不等于死代码。
+
+"""
+
+
+def load_catalog(source):
+    images = json.loads(source.read_text(encoding='utf-8'))
+    for record in images.values():
+        strips = record.setdefault('strips', [])
+        for x0, y0, x1, height, rows in record.pop('rows', []):
+            for i, line in enumerate(rows):
+                if line:
+                    strips.append([x0, y0 + i * height, x1, y0 + (i + 1) * height - 1, line])
+    return images
+
+
+def crop_text(record, crop):
+    if crop is None:
+        return [(None, t) for t in record.get('full', [])]
+    x0, y0, x1, y1 = crop
+    return [(i, row[4]) for i, row in enumerate(record['strips'])
+            if min(x1, row[2]) - max(x0, row[0]) >= (row[2] - row[0]) * .75
+            and min(y1, row[3]) - max(y0, row[1]) >= (row[3] - row[1]) * .75]
+
+
+def chapter(state):
+    if state.route:
+        return f'route-{state.route:02}'
+    return f'day-{state.day:02}'
+
+
+def chapter_title(name):
+    if name == 'appendix':
+        return '附录：未定位剧本、图中文字与其他资料'
+    group, n = name.split('-')
+    return f'第 {int(n)} 天' if group == 'day' else f'{ROUTES[int(n) - 1]}路线（第九天起）'
+
+
+def position(state, sid):
+    if sid == 20:
+        return state.ip - 1
+    for frame, owner, dest in state.stack:
+        if frame == 'scene' and owner == 20:
+            return dest - 1
+    return state.title_ip
+
+
+def message_anchor(sid, mid):
+    return f'm-{sid:03}-{mid}'
+
+
+def choice_anchor(key):
+    sid, menu, *context = key
+    suffix = '-' + context[0] if context else ''
+    return f'choice-{sid:03}-{menu}{suffix}'
+
+
+def section_anchor(ch, sid, rank):
+    return f'{ch}-s{sid:03}-{rank}'
+
+
+def collect(program, catalog, max_events):
+    sections, menus = {}, {}
+    scenes, messages, images, terminals = set(), set(), set(), Counter()
+    destinations = defaultdict(Counter)
+    by_scene = defaultdict(dict)
+    for completed in (0, 1):
+        pending = None
+        for state, (kind, key, value) in islice(walk(program, completed, catalog), max_events):
+            ch = chapter(state)
+            if kind == 'option':
+                pending = ((*key, ch) if key[0] == 21 else key, value)
+                continue
+            target = None
+            if kind == 'scene':
+                rank = position(state, key)
+                sections.setdefault((ch, rank, key), state.title.strip())
+                scenes.add(key)
+                if key != 21:
+                    target = section_anchor(ch, key, rank)
+            elif kind == 'message':
+                rank = position(state, key)
+                sections.setdefault((ch, rank, key), state.title.strip())
+                messages.add((key, value))
+                target = message_anchor(key, value)
+                by_scene[key][(state.ip - 1, 1, target)] = ('message', value)
+            elif kind == 'image':
+                ip, name, crop = value
+                for strip, line in crop_text(catalog[name], crop):
+                    images.add((name, strip))
+                    rank = position(state, key)
+                    sections.setdefault((ch, rank, key), state.title.strip())
+                    # The same animation may repaint a strip several times.
+                    label = (name, strip, state.previous_message)
+                    slot = by_scene[key].setdefault(('image', label), ip)
+                    by_scene[key][(slot, 0, label)] = ('image', (name, line))
+            elif kind == 'choice':
+                if key[0] == 21:
+                    key = (*key, ch)
+                _, entries = value
+                rank = position(state, key[0])
+                record = menus.setdefault(key, [entries, set()])
+                record[1].update(i for i, _, enabled in entries if enabled)
+                sections.setdefault((ch, rank, key[0]), state.title.strip())
+                target = choice_anchor(key)
+                by_scene[key[0]][(state.ip - 1, 2, target)] = ('choice', key)
+            elif kind == 'end':
+                terminals[(state.day, state.route, key, str(value))] += 1
+            if pending and target:
+                menu, ix = pending
+                destinations[menu, ix][target] += 1
+                pending = None
+    return sections, menus, by_scene, destinations, scenes, messages, images, terminals
+
+
+def replace_name(text):
+    return text.replace('＊Ａ', '人見').replace('＊Ｂ', '広介')
+
+
+def transcription_block(text):
+    return '\n'.join(line.rstrip() for line in text.splitlines()).strip()
+
+
+def dispatcher_transfers(program):
+    return [op[1:] for op in program.code[20] if isinstance(op, list) and op[0] == 'JumpToScene']
+
+
+def emit(script, out, max_events):
+    data = {row['scene_id']: {int(k): v for k, v in row['messages'].items()}
+            for row in map(json.loads, (script / 'script.jsonl').read_text(encoding='utf-8').splitlines())}
+    program = Program(script / 'cn')
+    japanese = Program(script / 'jp', chinese=False)
+    if dispatcher_transfers(program) != dispatcher_transfers(japanese) or program.closure() != japanese.closure():
+        raise ValueError('Chinese and Japanese dispatcher transfers or scene closure differ')
+    catalog = load_catalog(ROOT / 'data' / 'cn_image_text.json')
+    sections, menus, by_scene, destinations, scenes, messages, images, terminals = collect(program, catalog, max_events)
+    files, anchors = defaultdict(list), {}
+    printed_messages, printed_choices, canonical = set(), set(), {}
+    printed_ui = set()
+
+    def append(ch, line):
+        files[ch].append(line)
+
+    def anchor(ch, name):
+        if name in anchors:
+            raise ValueError(f'duplicate anchor {name}')
+        anchors[name] = ch
+        append(ch, f'<a id="{name}"></a>')
+
+    def body_message(ch, sid, mid):
+        if (sid, mid) in printed_messages:
+            raise ValueError(f'duplicate message {sid}/{mid}')
+        printed_messages.add((sid, mid))
+        anchor(ch, message_anchor(sid, mid))
+        text = replace_name(data[sid][mid])
+        if text.strip():
+            append(ch, text)
+
+    def body_menu(ch, key, entries):
+        if key in printed_choices:
+            return
+        printed_choices.add(key)
+        anchor(ch, choice_anchor(key))
+        append(ch, '**选项**')
+        for index, title, _ in entries:
+            ranks = destinations[key, index]
+            targets = sorted(ranks, key=lambda item: (-ranks[item], item))
+            if targets:
+                links = '、'.join(f'[[{target}|分支 {i}]]' for i, target in enumerate(targets, 1))
+                append(ch, f'- {title} → {links}')
+            elif key in menus and index not in menus[key][1]:
+                append(ch, f'- {title}（已模拟的状态中未启用）')
+            else:
+                append(ch, f'- {title}（本次未定位到后续）')
+
+    for (ch, rank, sid), title in sorted(sections.items()):
+        handle = section_anchor(ch, sid, rank)
+        anchor(ch, handle)
+        title = title.split('，', 1)[-1] or '场景'
+        parts = by_scene[sid]
+        if sid not in (20, 21) and sid in canonical:
+            append(ch, f'### {title} · {sid:03}\n\n同 [[{canonical[sid]}|场景 {sid:03}]]。')
+            continue
+        if sid not in (20, 21):
+            canonical[sid] = handle
+        append(ch, f'### {title} · {sid:03}')
+        for slot, kind, token in sorted((k for k in parts if isinstance(k[0], int)), key=lambda k: k[:2]):
+            if sid == 20 and slot != rank:
+                continue
+            if sid == 21 and (kind == 2 and token[-1] != ch or kind == 0 and (slot, token) in printed_ui):
+                continue
+            event, value = parts[slot, kind, token]
+            if event == 'message':
+                if (sid, value) in printed_messages:
+                    append(ch, f'同 [[{message_anchor(sid, value)}|场景 {sid:03}／消息 {value}]]。')
+                else:
+                    body_message(ch, sid, value)
+            elif event == 'choice':
+                if value in printed_choices:
+                    append(ch, f'同 [[{choice_anchor(value)}|选项]]。')
+                else:
+                    body_menu(ch, value, menus[value][0])
+            else:
+                name, line = value
+                if sid == 21:
+                    printed_ui.add((slot, token))
+                append(ch, f'<!-- {name}, SEEN{sid:03}:{slot} -->\n' +
+                       '\n'.join(f'> {line}' for line in line.splitlines()))
+
+    appendix = 'appendix'
+    unplaced = set(data) - scenes - {20}
+    for sid, scene_messages in sorted(data.items()):
+        missing = sorted(mid for mid in scene_messages if (sid, mid) not in printed_messages)
+        if sid in unplaced or missing:
+            append(appendix, f'### 场景 {sid:03}')
+            if not missing:
+                append(appendix, '没有未归档的编号对白。')
+            for mid in missing:
+                body_message(appendix, sid, mid)
+    for (sid, ip), index in program.menu_ids.items():
+        key = (sid, index)
+        if key not in printed_choices:
+            append(appendix, f'### 未定位选项：场景 {sid:03}／菜单 {index}')
+            body_menu(appendix, key, list(program.menu(State(), program.code[sid][ip])))
+
+    append(appendix, '## 图片文字（未定位条目及界面资源）')
+    for name, record in catalog.items():
+        remaining = [row[4] for i, row in enumerate(record['strips']) if (name, i) not in images]
+        if (name, None) not in images:
+            remaining.extend(record.get('full', []))
+        remaining.extend(f'同 {ref}。' for ref in record.get('same_as', []))
+        if remaining:
+            append(appendix, f'### {name}\n\n' + '\n\n'.join(remaining))
+    append(appendix, '## 系统资料与主题歌')
+    archive = ChineseArchive((GAME / 'adieu_cn.DAT').read_bytes())
+    ini = archive.read(next(path for path in archive.entries if path.name == 'GAMEEXE.INI'))
+    append(appendix, '### 汉化包 GAMEEXE.INI\n\n```ini\n' +
+           transcription_block(ini.decode('gb18030')) + '\n```')
+    for asset in [GAME / '请读我.txt', *sorted((GAME / 'OMAKE').glob('*.txt'))]:
+        raw = asset.read_bytes()
+        try:
+            text = raw.decode('utf-8-sig')
+        except UnicodeDecodeError:
+            text = raw.decode('gb18030')
+        append(appendix, f'### {asset.stem}\n\n```text\n{transcription_block(text)}\n```')
+
+    expected = {(sid, mid) for sid, scene in data.items() for mid in scene}
+    if printed_messages != expected:
+        raise ValueError('message coverage differs from archive')
+    expected_menus = {(sid, index) for (sid, _), index in program.menu_ids.items()}
+    if not expected_menus <= printed_choices:
+        raise ValueError('menu coverage differs from archive')
+
+    def resolve(content, ch, single=False):
+        def link(match):
+            target, label = match.groups()
+            file = anchors[target]
+            href = f'{file}.md' if file != ch and not single else ''
+            return f'[{label}]({href}#{target})'
+        return re.sub(r'\[\[([^|\]]+)\|([^\]]+)\]\]', link, content)
+
+    ordered = sorted(files, key=lambda ch: (ch == 'appendix', ch.startswith('route-'), ch))
+    chapter_dir = out / 'chapters'
+    chapter_dir.mkdir(parents=True, exist_ok=True)
+    full = [FRONT, '## 目录\n']
+    index = [FRONT, '## 目录\n']
+    for ch in ordered:
+        title = chapter_title(ch)
+        full.append(f'- [{title}](#{ch})')
+        index.append(f'- [{title}](chapters/{ch}.md)')
+    for ch in ordered:
+        title = chapter_title(ch)
+        body = '\n\n'.join(files[ch])
+        full.append(f'\n<a id="{ch}"></a>\n\n## {title}\n\n' + resolve(body, ch, True))
+        (chapter_dir / f'{ch}.md').write_text(f'# {title}\n\n[目录](../README.md)\n\n' +
+                                             resolve(body, ch) + '\n', encoding='utf-8')
+    (out / 'README.md').write_text('\n'.join(index) + '\n', encoding='utf-8')
+    (out / 'full.md').write_text('\n'.join(full) + '\n', encoding='utf-8')
+    stats = dict(chapters=len(ordered) - 1, placed_scenes=len(scenes | {20}), unplaced_scenes=sorted(unplaced),
+                 max_events_per_initial_state=max_events, static_outside_020=sorted(set(data) - program.closure()),
+                 reached_message_ids=len(messages), appendix_message_ids=len(expected - messages),
+                 message_ids=len(printed_messages), choice_menus=len(expected_menus),
+                 choice_labels=sum(len(program.menu_labels[id(program.code[sid][ip])])
+                                   for sid, ip in program.menu_ids),
+                 dispatcher_transfers_match_japanese=True,
+                 image_resources=len(catalog), image_fragments_placed=len(images),
+                 terminals=[list(k) + [n] for k, n in sorted(terminals.items())])
+    (out / 'verification.json').write_text(json.dumps(stats, ensure_ascii=False, indent=2) + '\n',
+                                           encoding='utf-8')
+    print(f"{stats['chapters']} chapters; {stats['placed_scenes']} placed scenes; "
+          f"{len(unplaced)} unplaced scenes; {len(printed_messages)} message IDs; "
+          f"{len(images)} placed image fragments")
+
+
+if __name__ == '__main__':
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--script', type=Path, default=Path('build/script'))
+    parser.add_argument('--out', type=Path, default=ROOT / 'novel')
+    parser.add_argument('--max-events', type=int, default=250000,
+                        help='event budget per initial state; 0 disables the budget')
+    args = parser.parse_args()
+    emit(args.script, args.out, args.max_events or None)
