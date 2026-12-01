@@ -361,11 +361,16 @@ class Program:
         elif kind == 'Buffer' and variant in ('CopyNewPos', 'CopyNewPosMask', 'CopySamePos'):
             d = fields(args)
             src = state.value(d['srcpdt'])
+            if src & (1 << 31):
+                src = 0
             x0, y0, x1, y1 = (state.value(d[key]) for key in ('srcx1', 'srcy1', 'srcx2', 'srcy2'))
             if variant == 'CopySamePos':
-                dst, dx, dy = 0, 0, 0
+                dst, dx, dy, refresh = 0, 0, 0, True
             else:
                 dst = state.value(d['dstpdt'])
+                refresh = dst == 0
+                if dst & (1 << 31):
+                    dst = 0
                 dx, dy = state.value(d['dstx1']) - min(x0, x1), state.value(d['dsty1']) - min(y0, y1)
             crop = overlap((min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)), SCREEN)
             if crop is not None:
@@ -373,13 +378,19 @@ class Program:
             if crop is None:
                 return
             source = tuple(clipped(state.buffers.get(src, ()), crop))
+            if variant == 'CopySamePos' and src == 0:
+                yield from display(source)
+                return
             target = translate(crop, dx, dy)
-            kept = [(name, piece, ox, oy) for name, rect, ox, oy in state.buffers.get(dst, ())
-                    for piece in outside(rect, target)]
+            if variant == 'CopyNewPos' and 0 < state.value(args[-1][-1]) < 255:
+                kept = list(state.buffers.get(dst, ()))
+            else:
+                kept = [(name, piece, ox, oy) for name, rect, ox, oy in state.buffers.get(dst, ())
+                        for piece in outside(rect, target)]
             kept.extend((name, translate(rect, dx, dy), ox + dx, oy + dy)
                         for name, rect, ox, oy in source)
-            store(dst, tuple(kept))
-            if dst == 0:
+            store(dst, tuple(dict.fromkeys(kept)))
+            if refresh:
                 yield from display(source)
 
     def advance(self, state, image_names, checkpoints=None):

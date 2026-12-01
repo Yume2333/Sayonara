@@ -1263,6 +1263,9 @@
 
 ### ∴移动 · 021
 
+<!-- MESS99, SEEN021:260 -->
+> Select to Spot.
+
 <a id="choice-021-1-day-01"></a>
 
 **选项**

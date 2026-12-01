@@ -6,6 +6,9 @@
 
 ### 场景 · 001
 
+<!-- LOGO, SEEN001:4 -->
+> CRAFTWORK
+
 <!-- ATTEN, SEEN001:8 -->
 > attention
 

@@ -1,0 +1,22 @@
+{
+  "CM_B01": {"full": ["RETURN"], "same_as": ["CM_C00", "CM_C01", "CM_C02", "CM_C03", "CM_C04", "CM_C05", "CM_C06", "CM_C07"]},
+  "CM_B04": {"same_as": ["CM_B01", "CM_B02"]},
+  "CM_M11": {"full": ["ange", "vent"]},
+  "CM_M12": {"full": ["chat", "noir"]},
+  "CM_M13": {"full": ["poupée", "etc"]},
+  "CM_M14": {"full": ["discipline", "feignant"]},
+  "END01": {"full": ["fin"]},
+  "END02": {"full": ["adieu..."]},
+  "END03": {"full": ["©2001 CRAFTWORK all rights reserved.", "©2001 VisualArt’s all rights reserved."]},
+  "LOGO": {"full": ["CRAFTWORK"]},
+  "MENU09": {"same_as": ["MENU02", "MENU03", "MENU04", "MENU05", "MENU06"]},
+  "SE_MSS01": {"full": ["rebirth"]},
+  "STAFF01": {"full": ["ファナティックアドベンチャーノベル\nさよならを教えて\ncomment te dire adieu\n#cast\nange — 巣鴨 睦月\nvent — 高田 望美\nchat — 田町まひる\nnoir"]},
+  "STAFF02": {"full": ["目黒 御幸\npoupée — 上野こより\ndiscipline — 高島瀬美奈\nfeignant — 大森となえ\nand you...\n#staff"]},
+  "STAFF03": {"full": ["企画・原作：CRAFTWORK、長岡 建蔵\n構成・脚本：石埜三千穂、長岡 建蔵\nキャラクターデザイン：長岡 建蔵"]},
+  "STAFF04": {"full": ["原画：長岡 建蔵\n組立：長 縄\nCG：長岡 建蔵、長 縄、萩原 純、FlyingShine"]},
+  "STAFF05": {"full": ["背景：長 縄、小原 彰夫\n音楽：さっぽろももこ（キラキラヒカル！）\nデザイン：長岡 建蔵"]},
+  "STAFF06": {"full": ["演出：CRAFTWORK\n主題歌『さよならを教えて』\n原詞：長岡 建蔵\n訳詞・作曲：さっぽろももこ（キラキラヒカル！）\n編曲：一 矢（I’ve）\n歌唱：MELL"]},
+  "STAFF07": {"full": ["協力：VisualArt’s TOKYO、小林 英茂（HIDESHIGE!!）、玉手 峰人（TAMATEX D.D.）、津田くみえ、まなべあや、田所 広成（STONE HEADS）、小川 健一（たまちゅ堂）、あやせまい（たまちゅ堂）、山口 則章、氏賀 Y太（異形波倶楽部）"]},
+  "STAFF08": {"full": ["Navi：上野公園にいたおじさん\n制作：CRAFTWORK、VisualArt’s co.,ltd\n監修：長岡 建蔵"]}
+}
