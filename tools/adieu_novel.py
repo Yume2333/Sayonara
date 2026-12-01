@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 from adieu_flow import Program, State, walk
-from adieu_script import GAME
+from adieu_tools import GAME, ChineseArchive
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,7 +17,7 @@ FRONT = """# 对你说再见 ～comment te dire adieu～
 
 汉化版 011 跳过原版姓名输入，保存 `aaaa`／`bbbb` 作为占位。正文的姓名变量采用原版默认名「人見広介」。保留汉化原有用字、标点和缺漏；452/2 的日文对白在汉化包中为空，不补译。空消息只留下源码标记。
 
-本作含令人不适的描写。序章取自游戏的起始场景；正文从场景 020 出发，分别模拟两种游戏设定值。图片文字依据脚本中的显示指令和源图裁切插入；汉化补丁没有替换的原版图片文字保留原文。回想剧本、未定位的图片文字、系统资料及原版主题歌见附录。本版未与 Windows 实机逐条比对。
+本作含令人不适的描写。序章取自游戏的起始场景；正文从场景 020 出发，分别模拟两种游戏设定值。图片文字依据脚本中的显示指令和源图裁切插入；汉化补丁没有替换的原版图片文字保留原文。回想剧本、鉴赏界面的 AVI 滚动标题、未定位的图片文字、系统资料及原版主题歌见附录。本版未与 Windows 实机逐条比对。
 
 """
 
@@ -160,6 +160,18 @@ def dispatcher_transfers(program):
     return [op[1:] for op in program.code[20] if isinstance(op, list) and op[0] == 'JumpToScene']
 
 
+def movie_sites(program):
+    sites = defaultdict(dict)
+    for sid, ops in program.code.items():
+        for ip, op in enumerate(ops):
+            if not isinstance(op, list) or op[0] != 'Sound' or not op[1].startswith('Movie'):
+                continue
+            if op[:2] != ['Sound', 'MovieLoop'] or op[2][:2] != ['Literal', '.']:
+                raise ValueError(f'unsupported movie instruction at {sid}/{ip}: {op}')
+            sites[sid].setdefault(op[2][2].upper(), []).append(ip)
+    return sites
+
+
 def emit(script, out, max_events):
     data = {row['scene_id']: {int(k): v for k, v in row['messages'].items()}
             for row in map(json.loads, (script / 'script.jsonl').read_text(encoding='utf-8').splitlines())}
@@ -167,6 +179,19 @@ def emit(script, out, max_events):
     japanese = Program(script / 'jp', chinese=False)
     if dispatcher_transfers(program) != dispatcher_transfers(japanese) or program.closure() != japanese.closure():
         raise ValueError('Chinese and Japanese dispatcher transfers or scene closure differ')
+    movies = json.loads((ROOT / 'data' / 'cn_video_text.json').read_text(encoding='utf-8'))
+    archive = ChineseArchive((GAME / 'adieu_cn.DAT').read_bytes())
+    movie_assets = {path.stem.upper() for path in archive.entries if path.suffix.lower() == '.avi'}
+    if movie_assets != movies.keys():
+        raise ValueError('movie transcription inventory differs from archive')
+    gallery_movies = movie_sites(program)
+    if gallery_movies != movie_sites(japanese):
+        raise ValueError('Chinese and Japanese movie call sites differ')
+    if gallery_movies.keys() & program.story:
+        raise ValueError('a movie instruction is in the story graph, not in the gallery')
+    called_movies = {name for entries in gallery_movies.values() for name in entries}
+    if called_movies - movie_assets:
+        raise ValueError(f'missing movie resources: {sorted(called_movies - movie_assets)}')
     localized_catalog = load_catalog(ROOT / 'data' / 'cn_image_text.json')
     original_catalog = load_catalog(ROOT / 'data' / 'original_image_text.json')
     if localized_catalog.keys() & original_catalog.keys():
@@ -272,6 +297,7 @@ def emit(script, out, max_events):
     incoming = {int(op[-1][0]) for scene in program.code.values() for op in scene
                 if isinstance(op, list) and op[0] == 'JumpToScene'}
     reasons = {}
+    printed_movies = set()
     for sid, scene_messages in sorted(data.items()):
         missing = sorted(mid for mid in scene_messages if (sid, mid) not in printed_messages)
         if sid in unplaced or missing:
@@ -298,6 +324,20 @@ def emit(script, out, max_events):
                 append(appendix, '没有未归档的编号对白。')
             for mid in missing:
                 body_message(appendix, sid, mid)
+            if sid in gallery_movies:
+                append(appendix, '**鉴赏界面的 AVI 滚动标题**（循环播放，括号内为本场景的指令索引）')
+                captions = []
+                for name, indices in gallery_movies[sid].items():
+                    slots = '、'.join(str(i) for i in indices)
+                    captions.append(f'- `{name}.avi`（`MovieLoop` {slots}）：{movies[name]["text"]}')
+                    printed_movies.add(name)
+                append(appendix, '\n'.join(captions))
+    if printed_movies != called_movies:
+        raise ValueError('a gallery movie site was omitted from the appendix')
+    if unlocated_movies := movie_assets - printed_movies:
+        append(appendix, '## 未定位的 AVI 滚动标题')
+        for name in sorted(unlocated_movies):
+            append(appendix, f'- `{name}.avi`（未找到播放指令）：{movies[name]["text"]}')
     executed_menus = {key[:2] for key in menus}
     for (sid, ip), index in program.menu_ids.items():
         key = (sid, index)
@@ -372,6 +412,16 @@ def emit(script, out, max_events):
                  image_fragments_placed=len(images),
                  image_display_sites=[dict(scene=s, instruction=ip, asset=name, crop=crop, opcode=op)
                                       for s, ip, name, crop, op in sorted(displays)],
+                 video_resources=len(movie_assets), video_frames=sum(row['frames'] for row in movies.values()),
+                 video_resources_with_chinese_text=sum(bool(re.search(r'[\u3400-\u9fff]', row['text']))
+                                                       for row in movies.values()),
+                 video_resources_without_text=sum(not row['text'] for row in movies.values()),
+                 video_story_resources=0, video_appendix_resources=len(movies),
+                 video_resources_without_sites=sorted(unlocated_movies),
+                 video_call_sites=[dict(scene=sid, instruction=ip, asset=name)
+                                   for sid, entries in sorted(gallery_movies.items())
+                                   for ip, name in sorted((ip, name) for name, ips in entries.items() for ip in ips)],
+                 video_call_sites_match_japanese=True,
                  enabled_choices_without_destination=[(*key, i) for key, (_, active) in sorted(menus.items())
                                                       for i in sorted(active) if not destinations[key, i]],
                  unexecuted_archive_menus=sorted(expected_menus - executed_menus),

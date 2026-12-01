@@ -62,7 +62,19 @@ python3 tools/adieu_tools.py pdt --out build/cn_pdt build/cn_archive/resources/P
 
 编排工具核对场景 020 的日中跨场景转移序列及其静态场景集合，再按汉化字节码模拟条件、选项和调用。攻略的第六天无地点选项、第九天五个角色入口，以及第十至十一天的路线和共通研究室结构均可与 020 的调度对照；覆盖报告记录五条路线各自的第九天终止和第十一天返回标题。默认从启动场景及两种游戏设定下的主场景搜索，不设事件上限；可用 `--max-events` 限制试跑范围。地图点击和计时界面是近似模拟，未与实机逐条核验。附录区分标题界面、解锁后可从场景 016 调用的 20 段回想、无脚本入口的场景，以及正文场景中未执行的消息。
 
-汉化包内 43 张 PDT 均有同名原图，尺寸一致，其中 42 张的解码像素与原图不同。人工转写见 `data/cn_image_text.json`；未被补丁替换的片尾字幕等原版图中文字另见 `data/original_image_text.json`，不另行翻译。覆盖报告列出已定位片段的显示指令及裁切坐标，未定位片段和界面素材保留在附录。该报告不覆盖 AVI 动画逐帧文字和实机图层合成。
+汉化包内 43 张 PDT 均有同名原图，尺寸一致，其中 42 张的解码像素与原图不同。人工转写见 `data/cn_image_text.json`；未被补丁替换的片尾字幕等原版图中文字另见 `data/original_image_text.json`，不另行翻译。覆盖报告列出已定位片段的显示指令及裁切坐标，未定位片段和界面素材保留在附录。未复核实机图层合成。
+
+汉化包鉴赏界面的 83 段 AVI 全部用 FFmpeg 逐帧解码（共 1,665 帧），按滚动顺序拼接并人工转写。82 段含中文，`CM601.avi` 只有拉丁字母标题「if」；没有无字或无法辨读的 AVI。转写与帧数见 `data/cn_video_text.json`。日中脚本的 268 个 `MovieLoop` 指令在场景和指令索引上均一致；仓库未发现日文 AVI 文件，无法比较原版画面。所有播放点位于鉴赏场景 022–029，不属于正文，故按场景和指令索引收入附录，重复播放同一标题的指令合列。
+
+复查帧图（先运行 `python3 tools/adieu_tools.py cn-archive`）：
+
+```bash
+mkdir -p build/avi-frames
+for avi in build/cn_archive/resources/MOV/*.avi; do
+  name=$(basename "$avi" .avi)
+  ffmpeg -v error -i "$avi" -vsync 0 "build/avi-frames/${name}-%03d.png" || break
+done
+```
 
 ## 已验证的事实
 
