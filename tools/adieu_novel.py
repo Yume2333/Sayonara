@@ -49,6 +49,10 @@ def chapter(state):
     return f'day-{state.day:02}'
 
 
+def chapter_order(ch):
+    return ch != 'prologue', ch == 'appendix', ch.startswith('route-'), ch
+
+
 def chapter_title(name):
     if name == 'prologue':
         return '序章'
@@ -85,15 +89,16 @@ def section_anchor(ch, sid, rank):
     return f'{ch}-s{sid:03}-{rank}'
 
 
-def collect(program, catalog, max_events):
+def collect(program, catalog, max_events, illustrations=None):
     sections, menus = {}, {}
     scenes, messages, images, terminals = set(), set(), set(), Counter()
     displays = set()
     destinations = defaultdict(Counter)
     by_scene = defaultdict(dict)
+    image_names = catalog.keys() | illustrations.assets.keys() if illustrations else catalog
     for start, completed in ((1, 0), (20, 0), (20, 1)):
         pending = None
-        for state, (kind, key, value) in islice(walk(program, completed, catalog, start), max_events):
+        for state, (kind, key, value) in islice(walk(program, completed, image_names, start), max_events):
             ch = 'prologue' if start == 1 else chapter(state)
             if kind == 'option':
                 pending = (chapter_menu(key, ch), value)
@@ -113,6 +118,10 @@ def collect(program, catalog, max_events):
                 by_scene[key][(state.ip - 1, 1, target)] = ('message', value)
             elif kind == 'image':
                 ip, name, crop = value
+                if illustrations:
+                    illustrations.record((ch, position(state, key), key), ip, name, crop, state.title.strip())
+                if name not in catalog:
+                    continue
                 fragments = crop_text(catalog[name], crop)
                 if fragments:
                     displays.add((key, ip, name, crop or (), program.code[key][ip][1]))
@@ -172,10 +181,10 @@ def movie_sites(program):
     return sites
 
 
-def emit(script, out, max_events):
+def emit(script, out, max_events, illustrations=None):
     data = {row['scene_id']: {int(k): v for k, v in row['messages'].items()}
             for row in map(json.loads, (script / 'script.jsonl').read_text(encoding='utf-8').splitlines())}
-    program = Program(script / 'cn')
+    program = illustrations.program(script / 'cn') if illustrations else Program(script / 'cn')
     japanese = Program(script / 'jp', chinese=False)
     if dispatcher_transfers(program) != dispatcher_transfers(japanese) or program.closure() != japanese.closure():
         raise ValueError('Chinese and Japanese dispatcher transfers or scene closure differ')
@@ -197,7 +206,9 @@ def emit(script, out, max_events):
     if localized_catalog.keys() & original_catalog.keys():
         raise ValueError('an original-image transcription would override a localized asset')
     catalog = {**localized_catalog, **original_catalog}
-    sections, menus, by_scene, destinations, scenes, messages, images, terminals, displays = collect(program, catalog, max_events)
+    sections, menus, by_scene, destinations, scenes, messages, images, terminals, displays = collect(
+        program, catalog, max_events, illustrations)
+    artwork = illustrations.select(chapter_order) if illustrations else {}
     files, anchors = defaultdict(list), {}
     printed_messages, printed_choices, canonical = set(), set(), {}
     printed_ui = set()
@@ -241,21 +252,27 @@ def emit(script, out, max_events):
             else:
                 append(ch, f'- {title}（本次未定位到后续）')
 
-    for (ch, rank, sid), title in sorted(sections.items()):
+    for ch, rank, sid in sorted(sections.keys() | artwork.keys()):
+        section = ch, rank, sid
+        title = sections[section] if section in sections else artwork[section][0][1]
         handle = section_anchor(ch, sid, rank)
         anchor(ch, handle)
         title = title.split('，', 1)[-1] or '场景'
         parts = by_scene[sid]
         if sid not in (20, 21) and sid in canonical:
             append(ch, f'### {title} · {sid:03}\n\n同 [[{canonical[sid]}|场景 {sid:03}]]。')
+            for _, _, markdown in artwork.get(section, ()):
+                append(ch, markdown)
             continue
         if sid not in (20, 21):
             canonical[sid] = handle
         append(ch, f'### {title} · {sid:03}')
-        for slot, kind, token in sorted((k for k in parts if isinstance(k[0], int)), key=lambda k: k[:2]):
+        entries = {k: v for k, v in parts.items() if isinstance(k[0], int)}
+        entries.update({(ip, -1, i): ('illustration', markdown)
+                        for i, (ip, _, markdown) in enumerate(artwork.get(section, ()))})
+        for (slot, kind, token), (event, value) in sorted(entries.items(), key=lambda row: row[0][:2]):
             if sid == 20 and slot != rank:
                 continue
-            event, value = parts[slot, kind, token]
             if event == 'end' and sid in (20, 21) and token != handle:
                 continue
             if event == 'choice' and len(value) == 3 and value[2] != ch:
@@ -274,6 +291,8 @@ def emit(script, out, max_events):
                     body_menu(ch, value, menus[value][0])
             elif event == 'end':
                 append(ch, '（返回标题菜单）' if value == 'return-to-menu' else '（本分支结束）')
+            elif event == 'illustration':
+                append(ch, value)
             else:
                 name, line = value
                 if sid == 20 and token[2] != ch:
@@ -383,10 +402,11 @@ def emit(script, out, max_events):
             return f'[{label}]({href}#{target})'
         return re.sub(r'\[\[([^|\]]+)\|([^\]]+)\]\]', link, content)
 
-    ordered = sorted(files, key=lambda ch: (ch != 'prologue', ch == 'appendix', ch.startswith('route-'), ch))
+    ordered = sorted(files, key=chapter_order)
     chapter_dir = out / 'chapters'
     chapter_dir.mkdir(parents=True, exist_ok=True)
-    full = [FRONT, '## 目录\n']
+    front = FRONT + ('插图版仅在首次显示时配图；分支和展示位置以剧本为准。\n\n' if illustrations else '')
+    full = [front, '## 目录\n']
     index = [FRONT, '## 目录\n']
     for ch in ordered:
         title = chapter_title(ch)
@@ -396,8 +416,11 @@ def emit(script, out, max_events):
         title = chapter_title(ch)
         body = '\n\n'.join(files[ch])
         full.append(f'\n<a id="{ch}"></a>\n\n## {title}\n\n' + resolve(body, ch, True))
+        chapter_body = resolve(body, ch)
+        if illustrations:
+            chapter_body = chapter_body.replace('](images/', '](../images/')
         (chapter_dir / f'{ch}.md').write_text(f'# {title}\n\n[目录](../README.md)\n\n' +
-                                             resolve(body, ch) + '\n', encoding='utf-8')
+                                             chapter_body + '\n', encoding='utf-8')
     (out / 'README.md').write_text('\n'.join(index) + '\n', encoding='utf-8')
     (out / 'full.md').write_text('\n'.join(full) + '\n', encoding='utf-8')
     stats = dict(chapters=len(ordered) - 1, placed_scenes=len(scenes | {20}), unplaced_scenes=sorted(unplaced),

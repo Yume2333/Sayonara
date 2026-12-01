@@ -60,6 +60,14 @@ python3 tools/adieu_tools.py pdt --out build/cn_pdt build/cn_archive/resources/P
 
 [分章目录](novel/README.md) · [全文](novel/full.md) · [EPUB](novel/sayonara-cn.epub) · [附录](novel/chapters/appendix.md) · [覆盖报告](novel/verification.json)
 
+[插图版 EPUB](novel/sayonara-cn-illustrated.epub) 单独生成，不替换纯文字版。提取剧本后，安装 Pillow 和 Pandoc 并运行：
+
+```bash
+python3 tools/adieu_illustrated.py
+```
+
+每个背景和事件 CG 按书中阅读顺序在首次执行的显示位置插图，后续不重插。优先使用同名汉化 PDT，按显示范围转 JPEG；可重建的插图 Markdown、素材及指令索引见 `build/illustrated/`。不使用只载入而未显示的素材、独立人物立绘、界面、片尾字幕或转场动画的中间帧。分层事件图按可解析的坐标和 PDT 蒙版合成，其余用底图；普通场景背景不叠加人物。效果与分支模拟未做实机逐帧核对。
+
 编排工具核对场景 020 的日中跨场景转移序列及其静态场景集合，再按汉化字节码模拟条件、选项和调用。攻略的第六天无地点选项、第九天五个角色入口，以及第十至十一天的路线和共通研究室结构均可与 020 的调度对照；覆盖报告记录五条路线各自的第九天终止和第十一天返回标题。默认从启动场景及两种游戏设定下的主场景搜索，不设事件上限；可用 `--max-events` 限制试跑范围。地图点击和计时界面是近似模拟，未与实机逐条核验。附录区分标题界面、解锁后可从场景 016 调用的 20 段回想、无脚本入口的场景，以及正文场景中未执行的消息。
 
 汉化包内 43 张 PDT 均有同名原图，尺寸一致，其中 42 张的解码像素与原图不同。人工转写见 `data/cn_image_text.json`；未被补丁替换的片尾字幕等原版图中文字另见 `data/original_image_text.json`，不另行翻译。覆盖报告列出已定位片段的显示指令及裁切坐标，未定位片段和界面素材保留在附录。未复核实机图层合成。

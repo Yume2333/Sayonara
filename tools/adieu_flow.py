@@ -118,6 +118,8 @@ def localized(text):
 
 
 class Program:
+    image_commands = {'Graphics', 'Buffer'}
+
     def __init__(self, folder, chinese=True):
         self.chinese = chinese
         self.decode = localized if chinese else str
@@ -199,8 +201,8 @@ class Program:
                     reads.add(rhs)
         return reads
 
-    @staticmethod
-    def story_op(op, graphic):
+    @classmethod
+    def story_op(cls, op, graphic):
         return isinstance(op, list) and (
             op[0] in {'Condition', 'Jump', 'Call', 'JumpToScene', 'Return', 'SetFlag',
                       'SetVal', 'SetValLiteral', 'AddValSelf', 'SetMulti', 'TextZenkaku',
@@ -208,7 +210,7 @@ class Program:
             or op[:2] in (['Choice', 'Choice'], ['System', 'SetTitle'], ['SystemVar', 'GetGameSpeckInit'],
                            ['SystemVar', 'SetGameSpeckInit'], ['AreaBuffer', 'GetClickedArea2'])
             or op == ['System', '.', 'GameEnd']
-            or graphic and op[0] in ('Graphics', 'Buffer'))
+            or graphic and op[0] in cls.image_commands)
 
     def live_variables(self):
         # Return edges include every call site, not just the active call stack.
@@ -499,7 +501,7 @@ class Program:
             elif name == 'TextZenkaku' and args[1][0] == 'Literal':
                 state.previous_message = (sid, int(args[0][0]))
                 yield 'message', sid, state.previous_message[1]
-            elif image_names and name in ('Graphics', 'Buffer'):
+            elif image_names and name in self.image_commands:
                 for display in self.image(state, op, image_names):
                     yield 'image', sid, (ip, *display)
         raise ValueError(f'no choice or terminal after 200,000 instructions: {state}')
