@@ -347,11 +347,11 @@ class Program:
                     state.stack += (('scene', sid, state.ip),)
                 elif args[0] != 'Jump':
                     raise ValueError(op)
-                state.sid = state.value(args[-1])
-                state.ip = 0
-                if args[0] == 'Jump' and state.sid in (10, 11):
+                target_sid = state.value(args[-1])
+                if args[0] == 'Jump' and target_sid in (10, 11):
                     yield 'end', sid, 'return-to-menu'
                     return
+                state.sid, state.ip = target_sid, 0
                 yield 'scene', state.sid, state.title
                 if checkpoints is not None and sid == 20 and state.sid != 21:
                     key = (self.snapshot(state, before=True),

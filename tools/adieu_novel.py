@@ -135,7 +135,7 @@ def collect(program, catalog, max_events):
                 by_scene[key[0]][(state.ip - 1, 2, target)] = ('choice', key)
             elif kind == 'end':
                 terminals[(state.day, state.route, key, str(value))] += 1
-                rank = len(program.code[key]) + (value == 'return-to-menu')
+                rank = len(program.code[key]) if value == 'eof' else state.ip - 1
                 sections.setdefault((ch, rank, key), state.title.strip())
                 target = section_anchor(ch, key, rank)
                 by_scene[key][(rank, 3, target)] = ('end', value)
@@ -223,6 +223,8 @@ def emit(script, out, max_events):
             if sid == 20 and slot != rank:
                 continue
             event, value = parts[slot, kind, token]
+            if event == 'end' and sid in (20, 21) and token != handle:
+                continue
             if event == 'choice' and len(value) == 3 and value[2] != ch:
                 continue
             if sid == 21 and kind == 0 and (slot, token) in printed_ui:
