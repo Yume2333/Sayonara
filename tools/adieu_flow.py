@@ -441,6 +441,7 @@ def walk(program, completed=0, image_names=(), start=20):
         state, entered = todo.pop()
         if entered:
             yield state, ('option', entered[0], entered[1])
+            state.route = entered[2]
         for event in program.advance(state, image_names, checkpoints):
             yield state, event
             if event[0] != 'choice':
@@ -459,9 +460,8 @@ def walk(program, completed=0, image_names=(), start=20):
                         new.assign(('38', 'Const'), dest[index])
                     else:
                         new.assign(dest, index)
-                    if new.sid == 20 and new.day == 9 and len(entries) == 5:
-                        new.route = index
-                    todo.append((new, (menu, index)))
+                    route = index if new.sid == 20 and new.day == 9 and len(entries) == 5 else new.route
+                    todo.append((new, (menu, index, route)))
 
 
 if __name__ == '__main__':

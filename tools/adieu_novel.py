@@ -77,6 +77,10 @@ def choice_anchor(key):
     return f'choice-{sid:03}-{menu}{suffix}'
 
 
+def chapter_menu(key, ch):
+    return (*key, ch) if key[0] in (20, 21) else key
+
+
 def section_anchor(ch, sid, rank):
     return f'{ch}-s{sid:03}-{rank}'
 
@@ -92,7 +96,7 @@ def collect(program, catalog, max_events):
         for state, (kind, key, value) in islice(walk(program, completed, catalog, start), max_events):
             ch = 'prologue' if start == 1 else chapter(state)
             if kind == 'option':
-                pending = ((*key, ch) if key[0] == 21 else key, value)
+                pending = (chapter_menu(key, ch), value)
                 continue
             target = None
             if kind == 'scene':
@@ -121,8 +125,7 @@ def collect(program, catalog, max_events):
                     slot = by_scene[key].setdefault(('image', label), ip)
                     by_scene[key][(slot, 0, label)] = ('image', (name, line))
             elif kind == 'choice':
-                if key[0] == 21:
-                    key = (*key, ch)
+                key = chapter_menu(key, ch)
                 _, entries = value
                 rank = position(state, key[0])
                 record = menus.setdefault(key, [entries, set()])
@@ -219,9 +222,11 @@ def emit(script, out, max_events):
         for slot, kind, token in sorted((k for k in parts if isinstance(k[0], int)), key=lambda k: k[:2]):
             if sid == 20 and slot != rank:
                 continue
-            if sid == 21 and (kind == 2 and token[-1] != ch or kind == 0 and (slot, token) in printed_ui):
-                continue
             event, value = parts[slot, kind, token]
+            if event == 'choice' and len(value) == 3 and value[2] != ch:
+                continue
+            if sid == 21 and kind == 0 and (slot, token) in printed_ui:
+                continue
             if event == 'message':
                 if (sid, value) in printed_messages:
                     append(ch, f'同 [[{message_anchor(sid, value)}|场景 {sid:03}／消息 {value}]]。')
@@ -266,9 +271,10 @@ def emit(script, out, max_events):
                 append(appendix, '没有未归档的编号对白。')
             for mid in missing:
                 body_message(appendix, sid, mid)
+    executed_menus = {key[:2] for key in menus}
     for (sid, ip), index in program.menu_ids.items():
         key = (sid, index)
-        if key not in printed_choices:
+        if key not in executed_menus:
             append(appendix, f'### 未定位选项：场景 {sid:03}／菜单 {index}')
             body_menu(appendix, key, list(program.menu(State(), program.code[sid][ip])))
 
@@ -298,7 +304,7 @@ def emit(script, out, max_events):
     if printed_messages != expected:
         raise ValueError('message coverage differs from archive')
     expected_menus = {(sid, index) for (sid, _), index in program.menu_ids.items()}
-    if not expected_menus <= printed_choices:
+    if not expected_menus <= {key[:2] for key in printed_choices}:
         raise ValueError('menu coverage differs from archive')
 
     def resolve(content, ch, single=False):
@@ -339,7 +345,7 @@ def emit(script, out, max_events):
                                       for s, ip, name, crop, op in sorted(displays)],
                  enabled_choices_without_destination=[(*key, i) for key, (_, active) in sorted(menus.items())
                                                       for i in sorted(active) if not destinations[key, i]],
-                 unexecuted_archive_menus=sorted(expected_menus - menus.keys()),
+                 unexecuted_archive_menus=sorted(expected_menus - executed_menus),
                  terminals=[list(k) + [n] for k, n in sorted(terminals.items())])
     (out / 'verification.json').write_text(json.dumps(stats, ensure_ascii=False, indent=2) + '\n',
                                            encoding='utf-8')
