@@ -26,8 +26,41 @@
 python3 tools/adieu_tools.py decode-text   # -> build/cn_scenes_decoded.txt  中文剧本
 python3 tools/adieu_tools.py jp-seen       # -> build/jp_seen/  日文逐场景字节码 + jp_messages.txt
 python3 tools/adieu_tools.py coverage      # 按消息编号比对日文和中文的覆盖情况
+python3 tools/adieu_tools.py cn-archive    # -> build/cn_archive/ 中文补丁资源、场景字节码
 python3 tools/adieu_tools.py pdt <文件...>  # -> build/pdt_png/  PDT10 转 PNG（含透明通道），需要 Pillow
 ```
+
+### 从汉化包重新提取剧本
+
+在本仓库根目录执行（需要 Python 3、Git 和 Rust/Cargo；`build/` 下的工具和产物均可重建）：
+
+```bash
+mkdir -p build
+git clone https://github.com/Ruin0x11/adieu.git build/adieu-reference
+git -C build/adieu-reference checkout 827d8e83b2150cc2a7d4a5382211658fb701124e
+git -C build/adieu-reference apply --unidiff-zero ../../tools/adieu-reference.patch
+cargo build --manifest-path build/adieu-reference/Cargo.toml
+python3 tools/adieu_script.py --adieu build/adieu-reference/target/debug/adieu
+```
+
+`build/script/script.jsonl` 的消息及选项来自 `adieu_cn.DAT`，旧 JSONL 只用于比对。
+`build/script/{cn,jp}/` 保存两版字节码和反汇编；`build/script/verification.json` 保存比对结果。
+反汇编器补丁用私用区字符保存中文原始字节，重新汇编时恢复原字节，以免按 Shift-JIS 误解码。
+
+### 生成 Markdown 和 EPUB 小说
+
+```bash
+# 在重新提取两版剧本后执行
+python3 tools/adieu_novel.py              # -> novel/
+pandoc -f markdown+raw_html --toc --split-level=2 -M lang=zh-Hans \
+  -M title='对你说再见 ～comment te dire adieu～' novel/full.md -o novel/sayonara-cn.epub
+# 如需查看汉化 PDT：先运行 cn-archive，安装 Pillow
+python3 tools/adieu_tools.py pdt --out build/cn_pdt build/cn_archive/resources/PDT/*.pdt
+```
+
+[分章目录](novel/README.md) · [全文](novel/full.md) · [EPUB](novel/sayonara-cn.epub) · [附录](novel/chapters/appendix.md) · [覆盖报告](novel/verification.json)
+
+编排工具核对场景 020 的日中跨场景转移序列及其静态场景集合，再按汉化字节码模拟条件、选项和调用。攻略的第六天无地点选项、第九天五个角色入口，以及第十至十一天的路线和共通研究室结构均可与 020 的调度对照；覆盖报告记录五条路线各自的第九天终止和第十一天返回标题。默认从启动场景及两种游戏设定下的主场景搜索，不设事件上限；可用 `--max-events` 限制试跑范围。地图点击和计时界面是近似模拟，未与实机逐条核验。附录区分标题／回想系统、无脚本入口的场景，以及正文场景中未执行的消息。43 张汉化 PDT 的人工转写见 `data/cn_image_text.json`；覆盖报告列出已定位片段的显示指令及裁切坐标，未定位片段保留在附录。
 
 ## 已验证的事实
 
@@ -48,9 +81,11 @@ RGB 部分用 3 字节单位的 LZ（回引用规则同上，长度 `(w&0xF)+1` 
 
 ### 中文导出数据的完整性
 
-- 按消息编号对照日文 SEEN：日文中有内容的消息里，中文只缺 13 条，都是省略号或说话人标记这类占位行。
-- 括号配对检查找出 14 条异常。多数是译文本身的问题（如 `」」` 重复），但有几条疑似导出时被截断，例如 scene 210 msg 347 只有一个 `「`（日文是 `「睦月‥‥！？」`），以及 110/176、266/1、309/331。
-- 结论：这份导出可以作为临时文本使用，但不能保证逐字节准确。最终文本必须来自 `adieu_cn.DAT`。
+- 两版共 434 个场景文件均通过逐字节反汇编/重汇编检查，且共享 16,975 个消息编号；旧导出的 14,270 条非空消息全部逐字节匹配。旧导出只含 56 个选项标签；汉化包中有 27 个含文字的选项菜单、共 125 个标签。
+- 13 条非空日文消息在汉化包中确实为空或只含空格，并非漏扫编号：208/65、67、69、71、73、75、77 和 454/105 是说话人标记 `】『`，汉化包用空字符串；409/267–270 是省略号，汉化包用一个全角空格。
+- **452/2 是实际缺失的对白**。日文反汇编含 `‥‥な！　そんなことありません！」`，中文同编号指令的字面量为空。保留汉化包原样，不把日文补译成汉化译文。
+- 原先疑似导出截断的 110/176、210/347、266/1、309/331 也逐字节匹配汉化包。括号不配对不构成导出截断的证据。
+- 两版并非逐指令一致：例如中文 011 修改了姓名输入，020 多了一条赋值，603 少了若干指令。往返一致验证的是各版解析，不代表两版控制流相同。
 
 ## 路线
 
@@ -168,4 +203,3 @@ RGB 部分用 3 字节单位的 LZ（回引用规则同上，长度 `(w&0xF)+1` 
   - 全集中的每个 `(scene, msg_id)`，正文恰好出现一次；
   - 每张含字图片的转写至少出现一次；
   - 每个选项都能在正文中找到。
-

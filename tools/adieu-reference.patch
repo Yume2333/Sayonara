@@ -1,0 +1,45 @@
+diff --git a/adieu/src/main.rs b/adieu/src/main.rs
+index f855b48..a8a903e 100644
+--- a/adieu/src/main.rs
++++ b/adieu/src/main.rs
+@@ -1 +0,0 @@
+-#![feature(map_into_keys_values)]
+diff --git a/avg32/src/parser.rs b/avg32/src/parser.rs
+index 516c01b..18f1077 100644
+--- a/avg32/src/parser.rs
++++ b/avg32/src/parser.rs
+@@ -72,0 +73,5 @@ fn decode_sjis(input: &[u8]) -> Result<String, CustomError<&[u8]>> {
++    if std::env::var_os("ADIEU_RAW_TEXT").is_some() {
++        return Ok(input.iter().map(|b| {
++            if *b < 0x80 { char::from(*b) } else { char::from_u32(0xe000 + u32::from(*b)).unwrap() }
++        }).collect());
++    }
+@@ -2439,0 +2445 @@ pub enum Opcode {
++    PatchPadding,
+@@ -3022,0 +3029 @@ named!(pub opcode<&[u8], Opcode, CustomError<&[u8]>>,
++               0xcc => value!(Opcode::PatchPadding) |
+diff --git a/avg32/src/write.rs b/avg32/src/write.rs
+index 8270ec5..1910acf 100644
+--- a/avg32/src/write.rs
++++ b/avg32/src/write.rs
+@@ -45,0 +46,3 @@ impl Writeable for &str {
++        if std::env::var_os("ADIEU_RAW_TEXT").is_some() {
++            return self.chars().count() + 1;
++        }
+@@ -51,0 +55,12 @@ impl Writeable for &str {
++        if std::env::var_os("ADIEU_RAW_TEXT").is_some() {
++            for c in self.chars() {
++                let cp = c as u32;
++                let b = match cp {
++                    0..=0x7f => cp as u8,
++                    0xe080..=0xe0ff => (cp - 0xe000) as u8,
++                    _ => return Err(io::Error::new(io::ErrorKind::InvalidData, "not a raw string")),
++                };
++                writer.write_u8(b)?;
++            }
++            return writer.write_u8(0);
++        }
+@@ -2633,0 +2649 @@ impl Writeable for Opcode {
++            Opcode::PatchPadding => 1,
+@@ -2731,0 +2748 @@ impl Writeable for Opcode {
++            Opcode::PatchPadding => (0xccu8).write(writer),
