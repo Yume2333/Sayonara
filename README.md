@@ -52,15 +52,14 @@ python3 tools/adieu_script.py --adieu build/adieu-reference/target/debug/adieu
 ```bash
 # 在重新提取两版剧本后执行
 python3 tools/adieu_novel.py              # -> novel/
-pandoc -f markdown+raw_html --toc --split-level=2 -M lang=zh-Hans \
-  -M title='对你说再见 ～comment te dire adieu～' novel/full.md -o novel/sayonara-cn.epub
+python3 tools/adieu_novel.py --reader --out build/reader --epub novel/sayonara-cn.epub
 # 如需查看汉化 PDT：先运行 cn-archive，安装 Pillow
 python3 tools/adieu_tools.py pdt --out build/cn_pdt build/cn_archive/resources/PDT/*.pdt
 ```
 
 [分章目录](novel/README.md) · [全文](novel/full.md) · [EPUB](novel/sayonara-cn.epub) · [附录](novel/chapters/appendix.md) · [覆盖报告](novel/verification.json)
 
-[插图版 EPUB](novel/sayonara-cn-illustrated.epub) 单独生成，不替换纯文字版。提取剧本后，安装 Pillow 和 Pandoc 并运行：
+两本 EPUB 使用独立的阅读版 Markdown，不显示素材编号或校勘标记；技术信息保留在研究版 Markdown、覆盖报告及 `build/` 中。生成 EPUB 需要 Pandoc；另装 Pillow 后可单独生成[插图版 EPUB](novel/sayonara-cn-illustrated.epub)：
 
 ```bash
 python3 tools/adieu_illustrated.py

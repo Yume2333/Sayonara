@@ -5,10 +5,9 @@ from dataclasses import asdict, dataclass
 from functools import lru_cache
 import json
 from pathlib import Path
-import subprocess
 
 from adieu_flow import Program, SCREEN, overlap
-from adieu_novel import ROOT, emit
+from adieu_novel import ROOT, emit, write_epub
 from adieu_tools import GAME, ChineseArchive, decode_pdt
 
 
@@ -152,7 +151,7 @@ class Illustrations:
                 emitted[asset] = dict(asdict(site), category=self.assets[asset], composited=composed,
                                       source='cn' if asset in self.localized else 'jp')
                 sections[site.section].append(
-                    (site.instruction, site.title, f'![{asset}](images/{asset}.jpg)'))
+                    (site.instruction, site.title, f'![插图](images/{asset}.jpg)'))
         skipped = {name: ('no display in the walked story' if name in self.assets else category(name))
                    for name in sorted(self.names - emitted.keys())}
         (self.out / 'illustrations.json').write_text(json.dumps(
@@ -172,11 +171,8 @@ def main():
     parser.add_argument('--pandoc', default='pandoc')
     args = parser.parse_args()
     work = args.work.resolve()
-    emit(args.script, work, None, Illustrations(work))
-    subprocess.run([args.pandoc, '-f', 'markdown+raw_html', '--toc', '--split-level=2',
-                    '-M', 'lang=zh-Hans', '-M', 'title=对你说再见 ～comment te dire adieu～（插图版）',
-                    '--resource-path', str(work), str(work / 'full.md'), '-o', str(args.out)],
-                   check=True)
+    emit(args.script, work, None, Illustrations(work), reader=True)
+    write_epub(args.pandoc, work, args.out, illustrated=True)
 
 
 if __name__ == '__main__':

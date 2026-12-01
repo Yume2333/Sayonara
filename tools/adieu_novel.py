@@ -4,6 +4,7 @@ from itertools import islice
 import json
 from pathlib import Path
 import re
+import subprocess
 
 from adieu_flow import Program, State, walk
 from adieu_tools import GAME, ChineseArchive
@@ -18,6 +19,14 @@ FRONT = """# 对你说再见 ～comment te dire adieu～
 汉化版 011 跳过原版姓名输入，保存 `aaaa`／`bbbb` 作为占位。正文的姓名变量采用原版默认名「人見広介」。保留汉化原有用字、标点和缺漏；452/2 的日文对白在汉化包中为空，不补译。空消息只留下源码标记。
 
 本作含令人不适的描写。序章取自游戏的起始场景；正文从场景 020 出发，分别模拟两种游戏设定值。图片文字依据脚本中的显示指令和源图裁切插入；汉化补丁没有替换的原版图片文字保留原文。回想剧本、鉴赏界面的 AVI 滚动标题、未定位的图片文字、系统资料及原版主题歌见附录。本版未与 Windows 实机逐条比对。
+
+"""
+
+READER_FRONT = """# 对你说再见 ～comment te dire adieu～
+
+本作含可能令人不适的描写。
+
+本书收录不同选择下的故事。阅读时，可点击选项前往相应情节。
 
 """
 
@@ -53,11 +62,11 @@ def chapter_order(ch):
     return ch != 'prologue', ch == 'appendix', ch.startswith('route-'), ch
 
 
-def chapter_title(name):
+def chapter_title(name, reader=False):
     if name == 'prologue':
         return '序章'
     if name == 'appendix':
-        return '附录：回想剧本、未定位内容、图中文字与其他资料'
+        return '附录' if reader else '附录：回想剧本、未定位内容、图中文字与其他资料'
     group, n = name.split('-')
     return f'第 {int(n)} 天' if group == 'day' else f'{ROUTES[int(n) - 1]}路线（第九天起）'
 
@@ -181,7 +190,7 @@ def movie_sites(program):
     return sites
 
 
-def emit(script, out, max_events, illustrations=None):
+def emit(script, out, max_events, illustrations=None, reader=False):
     data = {row['scene_id']: {int(k): v for k, v in row['messages'].items()}
             for row in map(json.loads, (script / 'script.jsonl').read_text(encoding='utf-8').splitlines())}
     program = illustrations.program(script / 'cn') if illustrations else Program(script / 'cn')
@@ -210,6 +219,7 @@ def emit(script, out, max_events, illustrations=None):
         program, catalog, max_events, illustrations)
     artwork = illustrations.select(chapter_order) if illustrations else {}
     files, anchors = defaultdict(list), {}
+    reader_anchors, last_title = {}, {}
     printed_messages, printed_choices, canonical = set(), set(), {}
     printed_ui = set()
 
@@ -220,7 +230,9 @@ def emit(script, out, max_events, illustrations=None):
         if name in anchors:
             raise ValueError(f'duplicate anchor {name}')
         anchors[name] = ch
-        append(ch, f'<a id="{name}"></a>')
+        if reader:
+            reader_anchors[name] = f'passage-{len(reader_anchors) + 1}'
+        append(ch, f'<a id="{reader_anchors.get(name, name)}"></a>')
 
     def body_message(ch, sid, mid):
         if (sid, mid) in printed_messages:
@@ -230,7 +242,7 @@ def emit(script, out, max_events, illustrations=None):
         text = replace_name(data[sid][mid])
         if text.strip():
             append(ch, text)
-        elif (sid, mid) == (452, 2):
+        elif not reader and (sid, mid) == (452, 2):
             append(ch, '〔编注：汉化包在此处没有对白，未补译。〕')
 
     def body_menu(ch, key, entries):
@@ -238,11 +250,18 @@ def emit(script, out, max_events, illustrations=None):
             return
         printed_choices.add(key)
         anchor(ch, choice_anchor(key))
-        append(ch, '**选项**')
+        append(ch, '**请选择**' if reader else '**选项**')
         for index, title, _ in entries:
             ranks = destinations[key, index]
             targets = sorted(ranks, key=lambda item: (-ranks[item], item))
-            if targets:
+            if reader:
+                if targets:
+                    links = [f'[[{targets[0]}|{title}]]']
+                    links.extend(f'[[{target}|另一种走向]]' for target in targets[1:])
+                    append(ch, '- ' + ' · '.join(links))
+                else:
+                    append(ch, f'- {title}')
+            elif targets:
                 links = '、'.join(f'[[{target}|分支 {i}]]' for i, target in enumerate(targets, 1))
                 append(ch, f'- {title} → {links}')
             elif key not in menus:
@@ -259,14 +278,24 @@ def emit(script, out, max_events, illustrations=None):
         anchor(ch, handle)
         title = title.split('，', 1)[-1] or '场景'
         parts = by_scene[sid]
+        if reader:
+            if title not in ('场景', '∴移动') and last_title.get(ch) != title:
+                append(ch, f'### {title}')
+            elif sid not in (20, 21):
+                append(ch, '***')
+            last_title[ch] = title
         if sid not in (20, 21) and sid in canonical:
-            append(ch, f'### {title} · {sid:03}\n\n同 [[{canonical[sid]}|场景 {sid:03}]]。')
+            if reader:
+                append(ch, f'[[{canonical[sid]}|回看这一段]]。')
+            else:
+                append(ch, f'### {title} · {sid:03}\n\n同 [[{canonical[sid]}|场景 {sid:03}]]。')
             for _, _, markdown in artwork.get(section, ()):
                 append(ch, markdown)
             continue
         if sid not in (20, 21):
             canonical[sid] = handle
-        append(ch, f'### {title} · {sid:03}')
+        if not reader:
+            append(ch, f'### {title} · {sid:03}')
         entries = {k: v for k, v in parts.items() if isinstance(k[0], int)}
         entries.update({(ip, -1, i): ('illustration', markdown)
                         for i, (ip, _, markdown) in enumerate(artwork.get(section, ()))})
@@ -281,16 +310,22 @@ def emit(script, out, max_events, illustrations=None):
                 continue
             if event == 'message':
                 if (sid, value) in printed_messages:
-                    append(ch, f'同 [[{message_anchor(sid, value)}|场景 {sid:03}／消息 {value}]]。')
+                    if reader:
+                        if data[sid][value].strip():
+                            append(ch, f'[[{message_anchor(sid, value)}|回看这段对白]]。')
+                    else:
+                        append(ch, f'同 [[{message_anchor(sid, value)}|场景 {sid:03}／消息 {value}]]。')
                 else:
                     body_message(ch, sid, value)
             elif event == 'choice':
                 if value in printed_choices:
-                    append(ch, f'同 [[{choice_anchor(value)}|选项]]。')
+                    append(ch, f'[[{choice_anchor(value)}|回看选项]]。' if reader
+                           else f'同 [[{choice_anchor(value)}|选项]]。')
                 else:
                     body_menu(ch, value, menus[value][0])
             elif event == 'end':
-                append(ch, '（返回标题菜单）' if value == 'return-to-menu' else '（本分支结束）')
+                append(ch, '（完）' if reader else
+                       '（返回标题菜单）' if value == 'return-to-menu' else '（本分支结束）')
             elif event == 'illustration':
                 append(ch, value)
             else:
@@ -299,8 +334,8 @@ def emit(script, out, max_events, illustrations=None):
                     continue
                 if sid == 21:
                     printed_ui.add((slot, token))
-                append(ch, f'<!-- {name}, SEEN{sid:03}:{slot} -->\n' +
-                       '\\\n'.join(f'> {line}' for line in line.splitlines()))
+                caption = '\\\n'.join(f'> {line}' for line in line.splitlines())
+                append(ch, caption if reader else f'<!-- {name}, SEEN{sid:03}:{slot} -->\n' + caption)
 
     appendix = 'appendix'
     unplaced = set(data) - scenes - {20}
@@ -316,11 +351,11 @@ def emit(script, out, max_events, illustrations=None):
     incoming = {int(op[-1][0]) for scene in program.code.values() for op in scene
                 if isinstance(op, list) and op[0] == 'JumpToScene'}
     reasons = {}
+    reader_extras = {}
     printed_movies = set()
     for sid, scene_messages in sorted(data.items()):
         missing = sorted(mid for mid in scene_messages if (sid, mid) not in printed_messages)
         if sid in unplaced or missing:
-            append(appendix, f'### 场景 {sid:03}')
             if sid == 998 and sid not in incoming:
                 reason = '仅含结束游戏指令；未找到任何脚本转入。'
             elif sid in outside and sid not in incoming:
@@ -338,6 +373,11 @@ def emit(script, out, max_events, illustrations=None):
                           if all(not scene_messages[mid].strip() for mid in missing)
                           else '场景可达；以下是汉化字节码跳过的可变姓名版对白，不是缺失的剧情。')
             reasons[sid] = reason
+            if reader:
+                if missing:
+                    reader_extras[sid] = missing
+                continue
+            append(appendix, f'### 场景 {sid:03}')
             append(appendix, reason)
             if not missing:
                 append(appendix, '没有未归档的编号对白。')
@@ -351,41 +391,80 @@ def emit(script, out, max_events, illustrations=None):
                     captions.append(f'- `{name}.avi`（`MovieLoop` {slots}）：{movies[name]["text"]}')
                     printed_movies.add(name)
                 append(appendix, '\n'.join(captions))
+    if reader:
+        append(appendix, '### 回想')
+        titles = catalog['ME_03']['full']
+        if len(titles) != len(recollections):
+            raise ValueError('recollection titles do not match the menu calls')
+        for sid, title in zip(recollections, titles):
+            if sid not in reader_extras:
+                continue
+            append(appendix, f'#### {title}')
+            for mid in reader_extras.pop(sid):
+                body_message(appendix, sid, mid)
+
+        append(appendix, '### 故事拾遗')
+        for sid, missing in reader_extras.items():
+            if any(data[sid][mid].strip() for mid in missing):
+                append(appendix, '***')
+            for mid in missing:
+                body_message(appendix, sid, mid)
+
+        append(appendix, '### 画廊题词')
+        for sid, entries in sorted(gallery_movies.items()):
+            page, = {op[2][-1] for op in program.code[sid] if isinstance(op, list)
+                     and op[:2] == ['Graphics', 'LoadToBuf'] and op[2][-1].startswith('CM_C')}
+            append(appendix, f'#### {catalog[page]["full"][0]}')
+            append(appendix, '\n'.join(f'- {movies[name]["text"]}' for name in entries))
+            printed_movies.update(entries)
     if printed_movies != called_movies:
         raise ValueError('a gallery movie site was omitted from the appendix')
     if unlocated_movies := movie_assets - printed_movies:
-        append(appendix, '## 未定位的 AVI 滚动标题')
+        append(appendix, '### 其他题词' if reader else '## 未定位的 AVI 滚动标题')
         for name in sorted(unlocated_movies):
-            append(appendix, f'- `{name}.avi`（未找到播放指令）：{movies[name]["text"]}')
+            append(appendix, f'- {movies[name]["text"]}' if reader else
+                   f'- `{name}.avi`（未找到播放指令）：{movies[name]["text"]}')
     executed_menus = {key[:2] for key in menus}
     for (sid, ip), index in program.menu_ids.items():
         key = (sid, index)
         if key not in executed_menus:
-            append(appendix, f'### 未定位选项：场景 {sid:03}／菜单 {index}')
+            append(appendix, '### 其他选项' if reader else f'### 未定位选项：场景 {sid:03}／菜单 {index}')
             body_menu(appendix, key, list(program.menu(State(), program.code[sid][ip])))
 
-    append(appendix, '## 图片文字（未定位条目及界面资源）')
+    append(appendix, '### 画外文字' if reader else '## 图片文字（未定位条目及界面资源）')
     for name, record in catalog.items():
         remaining = [row[4] for i, row in enumerate(record['strips']) if (name, i) not in images]
         remaining.extend(line for i, line in enumerate(record.get('full', []), 1)
                          if (name, -i) not in images)
-        remaining.extend(f'同 {ref}。' for ref in record.get('same_as', []))
+        if reader:
+            if name == 'ME_03' or name.startswith('CM_C'):
+                remaining = remaining[1:] if name.startswith('CM_C') else []
+        else:
+            remaining.extend(f'同 {ref}。' for ref in record.get('same_as', []))
         if remaining:
             source = '（原版未替换）' if name in original_catalog else ''
-            append(appendix, f'### {name}{source}\n\n' + '\n\n'.join(remaining))
-    append(appendix, '## 系统资料与主题歌')
+            heading = '***' if reader else f'### {name}{source}'
+            append(appendix, heading + '\n\n' + '\n\n'.join(remaining))
     ini = program.ini
     if not re.search(rb'^#SEEN_START=001\s*$', ini, re.M):
         raise ValueError('unexpected start scene in localized GAMEEXE.INI')
-    append(appendix, '### 汉化包 GAMEEXE.INI\n\n```ini\n' +
-           transcription_block(ini.decode('gb18030')) + '\n```')
-    for asset in [GAME / '请读我.txt', *sorted((GAME / 'OMAKE').glob('*.txt'))]:
+    assets = sorted((GAME / 'OMAKE').glob('*.txt'))
+    if not reader:
+        append(appendix, '## 系统资料与主题歌')
+        append(appendix, '### 汉化包 GAMEEXE.INI\n\n```ini\n' +
+               transcription_block(ini.decode('gb18030')) + '\n```')
+        assets.insert(0, GAME / '请读我.txt')
+    for asset in assets:
         raw = asset.read_bytes()
         try:
             text = raw.decode('utf-8-sig')
         except UnicodeDecodeError:
             text = raw.decode('gb18030')
-        append(appendix, f'### {asset.stem}\n\n```text\n{transcription_block(text)}\n```')
+        if reader:
+            lyrics = ['\\\n'.join(stanza.splitlines()) for stanza in transcription_block(text).split('\n\n')]
+            append(appendix, '### 主题歌\n\n' + '\n\n'.join(lyrics))
+        else:
+            append(appendix, f'### {asset.stem}\n\n```text\n{transcription_block(text)}\n```')
 
     expected = {(sid, mid) for sid, scene in data.items() for mid in scene}
     if printed_messages != expected:
@@ -399,21 +478,22 @@ def emit(script, out, max_events, illustrations=None):
             target, label = match.groups()
             file = anchors[target]
             href = f'{file}.md' if file != ch and not single else ''
-            return f'[{label}]({href}#{target})'
+            return f'[{label}]({href}#{reader_anchors.get(target, target)})'
         return re.sub(r'\[\[([^|\]]+)\|([^\]]+)\]\]', link, content)
 
     ordered = sorted(files, key=chapter_order)
     chapter_dir = out / 'chapters'
     chapter_dir.mkdir(parents=True, exist_ok=True)
-    front = FRONT + ('插图版仅在首次显示时配图；分支和展示位置以剧本为准。\n\n' if illustrations else '')
-    full = [front, '## 目录\n']
-    index = [FRONT, '## 目录\n']
+    front = READER_FRONT if reader else FRONT
+    full = [front] if reader else [front, '## 目录\n']
+    index = [front, '## 目录\n']
     for ch in ordered:
-        title = chapter_title(ch)
-        full.append(f'- [{title}](#{ch})')
+        title = chapter_title(ch, reader)
+        if not reader:
+            full.append(f'- [{title}](#{ch})')
         index.append(f'- [{title}](chapters/{ch}.md)')
     for ch in ordered:
-        title = chapter_title(ch)
+        title = chapter_title(ch, reader)
         body = '\n\n'.join(files[ch])
         full.append(f'\n<a id="{ch}"></a>\n\n## {title}\n\n' + resolve(body, ch, True))
         chapter_body = resolve(body, ch)
@@ -456,13 +536,29 @@ def emit(script, out, max_events, illustrations=None):
           f"{len(images)} placed image fragments")
 
 
+def write_epub(pandoc, work, out, illustrated=False):
+    title = '对你说再见 ～comment te dire adieu～' + ('（插图版）' if illustrated else '')
+    subprocess.run([pandoc, '-f', 'markdown+raw_html-implicit_figures', '--toc', '--split-level=2',
+                    '-M', 'lang=zh-Hans', '-M', f'title={title}', '--resource-path', str(work),
+                    str(work / 'full.md'), '-o', str(out)], check=True)
+
+
 if __name__ == '__main__':
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--script', type=Path, default=Path('build/script'))
     parser.add_argument('--out', type=Path, default=ROOT / 'novel')
+    parser.add_argument('--reader', action='store_true', help='write reader Markdown instead of research Markdown')
+    parser.add_argument('--epub', type=Path, help='also build a reader EPUB with Pandoc')
+    parser.add_argument('--pandoc', default='pandoc')
     parser.add_argument('--max-events', type=int, default=0,
                         help='event budget per initial state; 0 disables the budget')
     args = parser.parse_args()
-    emit(args.script, args.out, args.max_events or None)
+    if args.epub and not args.reader:
+        parser.error('--epub requires --reader')
+    if args.reader and args.out.resolve() == ROOT / 'novel':
+        parser.error('--reader requires a separate --out directory')
+    emit(args.script, args.out, args.max_events or None, reader=args.reader)
+    if args.epub:
+        write_epub(args.pandoc, args.out, args.epub)
