@@ -111,7 +111,7 @@
   "choice_labels": 125,
   "dispatcher_transfers_match_japanese": true,
   "image_resources": 43,
-  "image_fragments_placed": 117,
+  "image_fragments_placed": 137,
   "image_display_sites": [
     {
       "scene": 1,
@@ -138,6 +138,450 @@
       "opcode": "Load"
     },
     {
+      "scene": 101,
+      "instruction": 58,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        189,
+        148,
+        200
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 102,
+      "instruction": 44,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        189,
+        148,
+        200
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 103,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        189,
+        148,
+        200
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 104,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        189,
+        148,
+        200
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 106,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        189,
+        148,
+        200
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 108,
+      "instruction": 49,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        189,
+        148,
+        200
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 108,
+      "instruction": 475,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        189,
+        148,
+        200
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 108,
+      "instruction": 801,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        189,
+        148,
+        200
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 108,
+      "instruction": 840,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        189,
+        148,
+        200
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 109,
+      "instruction": 19,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 109,
+      "instruction": 61,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 109,
+      "instruction": 348,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        129,
+        468,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 109,
+      "instruction": 490,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 109,
+      "instruction": 602,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        129,
+        148,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 109,
+      "instruction": 624,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        129,
+        148,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 109,
+      "instruction": 662,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        99,
+        148,
+        110
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 109,
+      "instruction": 856,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        339,
+        148,
+        350
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 109,
+      "instruction": 1062,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        429,
+        148,
+        440
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 109,
+      "instruction": 1106,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        189,
+        148,
+        200
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 110,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        129,
+        468,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 110,
+      "instruction": 339,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        159,
+        468,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 110,
+      "instruction": 371,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 110,
+      "instruction": 587,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        159,
+        468,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 110,
+      "instruction": 626,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        339,
+        148,
+        350
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 110,
+      "instruction": 1075,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        189,
+        468,
+        200
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 136,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        189,
+        148,
+        200
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 137,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        189,
+        148,
+        200
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 155,
+      "instruction": 64,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        189,
+        468,
+        200
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 156,
+      "instruction": 45,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        189,
+        468,
+        200
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 158,
+      "instruction": 57,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        339,
+        148,
+        350
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 201,
+      "instruction": 40,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        129,
+        148,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 201,
+      "instruction": 91,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        99,
+        148,
+        110
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 202,
+      "instruction": 68,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        99,
+        148,
+        110
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 203,
+      "instruction": 89,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        99,
+        148,
+        110
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 204,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        99,
+        148,
+        110
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 205,
+      "instruction": 39,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        99,
+        148,
+        110
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 207,
+      "instruction": 42,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        99,
+        148,
+        110
+      ],
+      "opcode": "Load3"
+    },
+    {
       "scene": 208,
       "instruction": 439,
       "asset": "SE_MSS02",
@@ -146,6 +590,270 @@
         0,
         639,
         479
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 209,
+      "instruction": 19,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 209,
+      "instruction": 66,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        159,
+        148,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 209,
+      "instruction": 242,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        339,
+        148,
+        350
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 209,
+      "instruction": 282,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        129,
+        148,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 209,
+      "instruction": 318,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        129,
+        148,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 209,
+      "instruction": 357,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        99,
+        148,
+        110
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 209,
+      "instruction": 1504,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        339,
+        148,
+        350
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 209,
+      "instruction": 1729,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        429,
+        148,
+        440
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 209,
+      "instruction": 1776,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        189,
+        148,
+        200
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 209,
+      "instruction": 1959,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 209,
+      "instruction": 2004,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 210,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        99,
+        148,
+        110
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 210,
+      "instruction": 205,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        129,
+        148,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 210,
+      "instruction": 228,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        99,
+        148,
+        110
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 210,
+      "instruction": 549,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        129,
+        148,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 210,
+      "instruction": 597,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        129,
+        148,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 210,
+      "instruction": 755,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        129,
+        468,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 210,
+      "instruction": 1087,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 210,
+      "instruction": 1341,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        159,
+        468,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 210,
+      "instruction": 1402,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 210,
+      "instruction": 1458,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        339,
+        148,
+        350
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 236,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        99,
+        148,
+        110
       ],
       "opcode": "Load3"
     },
@@ -162,6 +870,1110 @@
       "opcode": "Load3"
     },
     {
+      "scene": 237,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        99,
+        148,
+        110
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 238,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        99,
+        148,
+        110
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 303,
+      "instruction": 20,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        339,
+        148,
+        350
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 303,
+      "instruction": 239,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 304,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        339,
+        148,
+        350
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 305,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 306,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 307,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        339,
+        148,
+        350
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 308,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 309,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        429,
+        148,
+        440
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 309,
+      "instruction": 978,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        129,
+        148,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 309,
+      "instruction": 1034,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        99,
+        148,
+        110
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 309,
+      "instruction": 1264,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        129,
+        468,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 309,
+      "instruction": 1441,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        159,
+        468,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 309,
+      "instruction": 1513,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 310,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        339,
+        148,
+        350
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 310,
+      "instruction": 448,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 310,
+      "instruction": 494,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        159,
+        468,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 310,
+      "instruction": 539,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 310,
+      "instruction": 748,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        159,
+        468,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 310,
+      "instruction": 833,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        129,
+        468,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 310,
+      "instruction": 1253,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        339,
+        148,
+        350
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 336,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 336,
+      "instruction": 60,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        339,
+        148,
+        350
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 337,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 402,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 402,
+      "instruction": 59,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 402,
+      "instruction": 431,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        159,
+        468,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 403,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 404,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 405,
+      "instruction": 22,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 406,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        159,
+        468,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 407,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 408,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 409,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        429,
+        148,
+        440
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 409,
+      "instruction": 227,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        159,
+        468,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 409,
+      "instruction": 277,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 409,
+      "instruction": 1024,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 409,
+      "instruction": 1132,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        129,
+        468,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 409,
+      "instruction": 1285,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 409,
+      "instruction": 1321,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        129,
+        148,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 409,
+      "instruction": 1377,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        99,
+        148,
+        110
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 409,
+      "instruction": 1564,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        339,
+        148,
+        350
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 410,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        159,
+        468,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 410,
+      "instruction": 69,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 410,
+      "instruction": 409,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 410,
+      "instruction": 678,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        339,
+        148,
+        350
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 410,
+      "instruction": 1036,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        129,
+        468,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 410,
+      "instruction": 1165,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        159,
+        468,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 410,
+      "instruction": 1210,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 436,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 503,
+      "instruction": 21,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        159,
+        148,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 503,
+      "instruction": 341,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        129,
+        468,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 504,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        159,
+        148,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 505,
+      "instruction": 39,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        159,
+        148,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 506,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        159,
+        148,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 508,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        129,
+        468,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 509,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        129,
+        148,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 509,
+      "instruction": 78,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        99,
+        148,
+        110
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 509,
+      "instruction": 362,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        159,
+        148,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 509,
+      "instruction": 1240,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 509,
+      "instruction": 1305,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 509,
+      "instruction": 1450,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        159,
+        468,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 509,
+      "instruction": 1491,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 509,
+      "instruction": 1717,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        339,
+        148,
+        350
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 510,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        129,
+        468,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 510,
+      "instruction": 455,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        129,
+        468,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 510,
+      "instruction": 554,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 510,
+      "instruction": 643,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        339,
+        148,
+        350
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 510,
+      "instruction": 1259,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        159,
+        468,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 510,
+      "instruction": 1313,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 510,
+      "instruction": 1630,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        159,
+        468,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 510,
+      "instruction": 1680,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        159,
+        148,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 536,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        159,
+        148,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 601,
+      "instruction": 37,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        279,
+        148,
+        290
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 602,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        279,
+        148,
+        290
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 603,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        279,
+        148,
+        290
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 604,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        279,
+        148,
+        290
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 605,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        279,
+        148,
+        290
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 606,
+      "instruction": 42,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        279,
+        148,
+        290
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 608,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        279,
+        148,
+        290
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 610,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        39,
+        148,
+        50
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 701,
+      "instruction": 20,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        459,
+        148,
+        470
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 702,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        459,
+        148,
+        470
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 703,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        399,
+        148,
+        410
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 704,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        399,
+        148,
+        410
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 705,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        459,
+        148,
+        470
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 706,
+      "instruction": 19,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        399,
+        148,
+        410
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 707,
+      "instruction": 19,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        459,
+        148,
+        470
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 708,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        399,
+        148,
+        410
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 709,
+      "instruction": 37,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        399,
+        148,
+        410
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 710,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        399,
+        148,
+        410
+      ],
+      "opcode": "Load3"
+    },
+    {
       "scene": 852,
       "instruction": 7,
       "asset": "SE_MSS02",
@@ -170,6 +1982,150 @@
         0,
         639,
         479
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 856,
+      "instruction": 55,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        39,
+        468,
+        50
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 870,
+      "instruction": 19,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        429,
+        148,
+        440
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 871,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        189,
+        148,
+        200
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 872,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        129,
+        148,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 872,
+      "instruction": 28,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        129,
+        148,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 872,
+      "instruction": 38,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        99,
+        148,
+        110
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 873,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        369,
+        148,
+        380
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 873,
+      "instruction": 28,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        339,
+        148,
+        350
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 874,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        159,
+        468,
+        170
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 874,
+      "instruction": 28,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        309,
+        148,
+        320
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 875,
+      "instruction": 18,
+      "asset": "MESS98",
+      "crop": [
+        399,
+        129,
+        468,
+        140
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 875,
+      "instruction": 28,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        159,
+        148,
+        170
       ],
       "opcode": "Load3"
     },
@@ -583,6 +2539,54 @@
     },
     {
       "scene": 900,
+      "instruction": 282,
+      "asset": "MESS05",
+      "crop": [
+        1,
+        1,
+        440,
+        29
+      ],
+      "opcode": "Load"
+    },
+    {
+      "scene": 900,
+      "instruction": 287,
+      "asset": "MESS05",
+      "crop": [
+        1,
+        31,
+        440,
+        59
+      ],
+      "opcode": "Load"
+    },
+    {
+      "scene": 900,
+      "instruction": 291,
+      "asset": "MESS05",
+      "crop": [
+        1,
+        61,
+        440,
+        89
+      ],
+      "opcode": "Load"
+    },
+    {
+      "scene": 900,
+      "instruction": 296,
+      "asset": "MESS05",
+      "crop": [
+        1,
+        91,
+        440,
+        119
+      ],
+      "opcode": "Load"
+    },
+    {
+      "scene": 900,
       "instruction": 302,
       "asset": "MESS05",
       "crop": [
@@ -616,6 +2620,18 @@
         209
       ],
       "opcode": "LoadEffect"
+    },
+    {
+      "scene": 902,
+      "instruction": 17,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        39,
+        148,
+        50
+      ],
+      "opcode": "Load3"
     },
     {
       "scene": 911,
@@ -906,6 +2922,42 @@
       "opcode": "LoadEffect"
     },
     {
+      "scene": 912,
+      "instruction": 48,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        399,
+        148,
+        410
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 913,
+      "instruction": 19,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        279,
+        148,
+        290
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 914,
+      "instruction": 19,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        39,
+        148,
+        50
+      ],
+      "opcode": "Load3"
+    },
+    {
       "scene": 921,
       "instruction": 15,
       "asset": "MESS21",
@@ -1122,6 +3174,18 @@
       "opcode": "LoadEffect"
     },
     {
+      "scene": 922,
+      "instruction": 19,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        39,
+        148,
+        50
+      ],
+      "opcode": "Load3"
+    },
+    {
       "scene": 931,
       "instruction": 15,
       "asset": "MESS31",
@@ -1336,6 +3400,18 @@
         478
       ],
       "opcode": "LoadEffect"
+    },
+    {
+      "scene": 932,
+      "instruction": 19,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        39,
+        148,
+        50
+      ],
+      "opcode": "Load3"
     },
     {
       "scene": 941,
@@ -1578,6 +3654,18 @@
       "opcode": "LoadEffect"
     },
     {
+      "scene": 942,
+      "instruction": 19,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        39,
+        148,
+        50
+      ],
+      "opcode": "Load3"
+    },
+    {
       "scene": 951,
       "instruction": 21,
       "asset": "MESS51",
@@ -1732,6 +3820,90 @@
         420
       ],
       "opcode": "LoadEffect3"
+    },
+    {
+      "scene": 952,
+      "instruction": 19,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        39,
+        148,
+        50
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 954,
+      "instruction": 49,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        459,
+        148,
+        470
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 954,
+      "instruction": 137,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        279,
+        148,
+        290
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 962,
+      "instruction": 19,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        39,
+        148,
+        50
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 972,
+      "instruction": 19,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        39,
+        148,
+        50
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 982,
+      "instruction": 19,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        39,
+        148,
+        50
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 992,
+      "instruction": 50,
+      "asset": "MESS98",
+      "crop": [
+        79,
+        39,
+        148,
+        50
+      ],
+      "opcode": "Load3"
     }
   ],
   "enabled_choices_without_destination": [],
@@ -1784,35 +3956,35 @@
       1,
       20,
       "return-to-menu",
-      2
+      13
     ],
     [
       11,
       2,
       20,
       "return-to-menu",
-      2
+      13
     ],
     [
       11,
       3,
       20,
       "return-to-menu",
-      2
+      13
     ],
     [
       11,
       4,
       20,
       "return-to-menu",
-      2
+      13
     ],
     [
       11,
       5,
       20,
       "return-to-menu",
-      2
+      13
     ]
   ]
 }

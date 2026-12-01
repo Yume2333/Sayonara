@@ -13,6 +13,38 @@ OPS = {'Eq': operator.eq, 'NotEq': operator.ne, 'Lt': operator.lt,
 ARITH = {'AddVal': operator.add, 'SubVal': operator.sub,
          'MulVal': operator.mul, 'DivVal': lambda a, b: int(a / b)}
 DAYS = dict(zip('一 二 三 四 五 六 七 八 九 十 十一'.split(), range(1, 12)))
+SCREEN = (0, 0, 639, 479)
+
+
+def overlap(a, b):
+    x0, y0 = max(a[0], b[0]), max(a[1], b[1])
+    x1, y1 = min(a[2], b[2]), min(a[3], b[3])
+    return (x0, y0, x1, y1) if x0 <= x1 and y0 <= y1 else None
+
+
+def translate(rect, dx, dy):
+    x0, y0, x1, y1 = rect
+    return x0 + dx, y0 + dy, x1 + dx, y1 + dy
+
+
+def outside(rect, cut):
+    shared = overlap(rect, cut)
+    if shared is None:
+        yield rect
+        return
+    x0, y0, x1, y1 = rect
+    a, b, c, d = shared
+    for left, top, right, bottom in ((x0, y0, x1, b - 1), (x0, d + 1, x1, y1),
+                                     (x0, b, a - 1, d), (c + 1, b, x1, d)):
+        if left <= right and top <= bottom:
+            yield left, top, right, bottom
+
+
+def clipped(regions, crop):
+    for name, rect, dx, dy in regions:
+        shared = overlap(rect, crop)
+        if shared is not None:
+            yield name, shared, dx, dy
 
 
 @dataclass
@@ -47,6 +79,9 @@ class State:
         return State(self.sid, self.ip, self.stack, self.words.copy(), self.bits.copy(),
                      self.completed, self.day, self.title, self.route, self.title_ip,
                      self.buffers.copy(), self.previous_message)
+
+    def image_snapshot(self):
+        return tuple(sorted(self.buffers.items()))
 
 
 def condition(state, expr):
@@ -287,37 +322,65 @@ class Program:
                 counts, tuple(words.get(k, 0) for k in live if k >= 0 and k not in (10, 11, 12, 13, 14)),
                 frozenset((k, v) for k, v in state.bits.items() if ~k in live))
 
-    def image(self, state, op):
+    def image(self, state, op, image_names):
+        def loaded(name):
+            if name.startswith(('?', '*')):
+                return state.buffers.get(1, ())
+            return ((name, SCREEN, 0, 0),) if name in image_names else ()
+
+        def store(buffer, regions):
+            if regions:
+                state.buffers[buffer] = regions
+            else:
+                state.buffers.pop(buffer, None)
+
+        def display(regions, crop=SCREEN):
+            for name, rect, dx, dy in clipped(regions, crop):
+                yield name, translate(rect, -dx, -dy)
+
         kind, variant, *args = op
         if kind == 'Graphics':
             if variant in ('LoadToBuf', 'LoadToBuf2', 'LoadToBuf3') and args[0][0] == 'Literal':
                 name, dst = args[0][-1], state.value(args[1])
-                state.buffers[dst] = state.buffers.get(1) if name.startswith(('?', '*')) else name
+                regions = loaded(name)
+                store(dst, regions)
                 if dst == 0:
-                    return state.buffers[dst], None
+                    yield from display(regions)
             elif variant in ('Load', 'Load2', 'Load3') and args[0][0] == 'Literal':
-                if args[0][-1] != '?':
-                    state.buffers[1] = args[0][-1]
-                return state.buffers.get(1), self.effects[state.value(args[1])]
+                regions = loaded(args[0][-1])
+                store(1, regions)
+                yield from display(regions, self.effects[state.value(args[1])])
             elif variant in ('LoadEffect', 'LoadEffect2', 'LoadEffect3'):
                 d = fields(args)
-                name = d['file'][-1]
-                if name == '?':
-                    name = state.buffers.get(1)
-                else:
-                    state.buffers[1] = name
+                regions = loaded(d['file'][-1])
+                store(1, regions)
                 crop = tuple(state.value(d[key]) for key in ('sx1', 'sy1', 'sx2', 'sy2'))
-                return name, crop
-        elif kind == 'Buffer' and variant in ('CopyNewPos', 'CopyNewPosMask'):
+                yield from display(regions, crop)
+            elif variant == 'LoadComposite':
+                store(1, ())
+        elif kind == 'Buffer' and variant in ('CopyNewPos', 'CopyNewPosMask', 'CopySamePos'):
             d = fields(args)
-            src, dst = state.value(d['srcpdt']), state.value(d['dstpdt'])
-            name = state.buffers.get(src)
-            if dst == 0 and name:
-                crop = tuple(state.value(d[key]) for key in ('srcx1', 'srcy1', 'srcx2', 'srcy2'))
-                return name, crop
-            if dst != 0 and src != dst:
-                state.buffers.pop(dst, None)
-        return None
+            src = state.value(d['srcpdt'])
+            x0, y0, x1, y1 = (state.value(d[key]) for key in ('srcx1', 'srcy1', 'srcx2', 'srcy2'))
+            if variant == 'CopySamePos':
+                dst, dx, dy = 0, 0, 0
+            else:
+                dst = state.value(d['dstpdt'])
+                dx, dy = state.value(d['dstx1']) - min(x0, x1), state.value(d['dsty1']) - min(y0, y1)
+            crop = overlap((min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)), SCREEN)
+            if crop is not None:
+                crop = overlap(crop, translate(SCREEN, -dx, -dy))
+            if crop is None:
+                return
+            source = tuple(clipped(state.buffers.get(src, ()), crop))
+            target = translate(crop, dx, dy)
+            kept = [(name, piece, ox, oy) for name, rect, ox, oy in state.buffers.get(dst, ())
+                    for piece in outside(rect, target)]
+            kept.extend((name, translate(rect, dx, dy), ox + dx, oy + dy)
+                        for name, rect, ox, oy in source)
+            store(dst, tuple(kept))
+            if dst == 0:
+                yield from display(source)
 
     def advance(self, state, image_names, checkpoints=None):
         """Yield events up to a choice or a terminal instruction."""
@@ -355,7 +418,7 @@ class Program:
                 yield 'scene', state.sid, state.title
                 if checkpoints is not None and sid == 20 and state.sid != 21:
                     key = (self.snapshot(state, before=True),
-                           tuple(sorted((k, v) for k, v in state.buffers.items() if v in image_names)),
+                           state.image_snapshot(),
                            state.previous_message if image_names else ())
                     if key in checkpoints:
                         return
@@ -426,8 +489,7 @@ class Program:
                 state.previous_message = (sid, int(args[0][0]))
                 yield 'message', sid, state.previous_message[1]
             elif image_names and name in ('Graphics', 'Buffer'):
-                display = self.image(state, op)
-                if display and display[0] in image_names:
+                for display in self.image(state, op, image_names):
                     yield 'image', sid, (ip, *display)
         raise ValueError(f'no choice or terminal after 200,000 instructions: {state}')
 
@@ -447,7 +509,7 @@ def walk(program, completed=0, image_names=(), start=20):
             if event[0] != 'choice':
                 continue
             key = (program.snapshot(state),
-                   tuple(sorted((k, v) for k, v in state.buffers.items() if v in image_names)))
+                   state.image_snapshot())
             if key in seen:
                 break
             seen.add(key)

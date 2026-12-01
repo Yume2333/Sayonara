@@ -52,7 +52,7 @@ python3 tools/adieu_script.py --adieu build/adieu-reference/target/debug/adieu
 ```bash
 # 在重新提取两版剧本后执行
 python3 tools/adieu_novel.py              # -> novel/
-pandoc -f markdown+raw_html --toc --split-level=2 -M lang=zh-CN \
+pandoc -f markdown+raw_html --toc --split-level=2 -M lang=zh-Hans \
   -M title='对你说再见 ～comment te dire adieu～' novel/full.md -o novel/sayonara-cn.epub
 # 如需查看汉化 PDT：先运行 cn-archive，安装 Pillow
 python3 tools/adieu_tools.py pdt --out build/cn_pdt build/cn_archive/resources/PDT/*.pdt
