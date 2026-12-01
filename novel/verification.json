@@ -49,60 +49,60 @@
     998
   ],
   "appendix_scene_reasons": {
-    "10": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "11": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "12": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "13": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "16": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "22": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "23": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "24": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "25": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "26": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "27": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "28": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "29": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "30": "不在故事静态调用图中，也不是 GAMEEXE.INI 指定的启动场景；未找到任何脚本转入。",
-    "32": "场景可达，但以下消息指令未在已模拟状态中执行。",
-    "36": "不在故事静态调用图中，也不是 GAMEEXE.INI 指定的启动场景；未找到任何脚本转入。",
-    "53": "场景可达，但以下消息指令未在已模拟状态中执行。",
-    "58": "场景可达，但以下消息指令未在已模拟状态中执行。",
-    "109": "场景可达，但以下消息指令未在已模拟状态中执行。",
-    "121": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "122": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "123": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "157": "场景可达，但以下消息指令未在已模拟状态中执行。",
-    "202": "场景可达，但以下消息指令未在已模拟状态中执行。",
-    "221": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "222": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "223": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "321": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "322": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "323": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "324": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "325": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "402": "场景可达，但以下消息指令未在已模拟状态中执行。",
-    "421": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "422": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "423": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "454": "场景可达，但以下消息指令未在已模拟状态中执行。",
-    "503": "场景可达，但以下消息指令未在已模拟状态中执行。",
-    "521": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "522": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "523": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "524": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "621": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "702": "场景可达，但以下消息指令未在已模拟状态中执行。",
-    "709": "场景可达，但以下消息指令未在已模拟状态中执行。",
-    "710": "场景可达，但以下消息指令未在已模拟状态中执行。",
-    "721": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
-    "816": "不在故事静态调用图中，也不是 GAMEEXE.INI 指定的启动场景；未找到任何脚本转入。",
-    "911": "场景可达，但以下消息指令未在已模拟状态中执行。",
-    "921": "场景可达，但以下消息指令未在已模拟状态中执行。",
-    "931": "场景可达，但以下消息指令未在已模拟状态中执行。",
-    "941": "场景可达，但以下消息指令未在已模拟状态中执行。",
-    "951": "场景可达，但以下消息指令未在已模拟状态中执行。",
-    "998": "空场景，且没有任何脚本转入。"
+    "10": "标题菜单、游戏设置或鉴赏界面；这段脚本没有编号正文对白。",
+    "11": "标题菜单、游戏设置或鉴赏界面；这段脚本没有编号正文对白。",
+    "12": "标题菜单、游戏设置或鉴赏界面；这段脚本没有编号正文对白。",
+    "13": "标题菜单、游戏设置或鉴赏界面；这段脚本没有编号正文对白。",
+    "16": "标题菜单、游戏设置或鉴赏界面；这段脚本没有编号正文对白。",
+    "22": "标题菜单、游戏设置或鉴赏界面；这段脚本没有编号正文对白。",
+    "23": "标题菜单、游戏设置或鉴赏界面；这段脚本没有编号正文对白。",
+    "24": "标题菜单、游戏设置或鉴赏界面；这段脚本没有编号正文对白。",
+    "25": "标题菜单、游戏设置或鉴赏界面；这段脚本没有编号正文对白。",
+    "26": "标题菜单、游戏设置或鉴赏界面；这段脚本没有编号正文对白。",
+    "27": "标题菜单、游戏设置或鉴赏界面；这段脚本没有编号正文对白。",
+    "28": "标题菜单、游戏设置或鉴赏界面；这段脚本没有编号正文对白。",
+    "29": "标题菜单、游戏设置或鉴赏界面；这段脚本没有编号正文对白。",
+    "30": "另一个补充资料菜单；不是 GAMEEXE.INI 指定的启动场景；未找到任何脚本转入。",
+    "32": "场景可达；以下只有空白消息，不含对白。",
+    "36": "不是 GAMEEXE.INI 指定的启动场景；未找到任何脚本转入。",
+    "53": "场景可达；以下是汉化字节码跳过的可变姓名版对白，不是缺失的剧情。",
+    "58": "场景可达；以下是汉化字节码跳过的可变姓名版对白，不是缺失的剧情。",
+    "109": "场景可达；以下是汉化字节码跳过的可变姓名版对白，不是缺失的剧情。",
+    "121": "标题菜单的回想剧本：场景 016 在标志 1104 解锁后从指令 256 调用；不是新游戏日程的一环。",
+    "122": "标题菜单的回想剧本：场景 016 在标志 1106 解锁后从指令 266 调用；不是新游戏日程的一环。",
+    "123": "标题菜单的回想剧本：场景 016 在标志 1109 解锁后从指令 276 调用；不是新游戏日程的一环。",
+    "157": "场景可达；以下只有空白消息，不含对白。",
+    "202": "场景可达；以下是汉化字节码跳过的可变姓名版对白，不是缺失的剧情。",
+    "221": "标题菜单的回想剧本：场景 016 在标志 1204 解锁后从指令 286 调用；不是新游戏日程的一环。",
+    "222": "标题菜单的回想剧本：场景 016 在标志 1206 解锁后从指令 296 调用；不是新游戏日程的一环。",
+    "223": "标题菜单的回想剧本：场景 016 在标志 1209 解锁后从指令 306 调用；不是新游戏日程的一环。",
+    "321": "标题菜单的回想剧本：场景 016 在标志 1306 解锁后从指令 336 调用；不是新游戏日程的一环。",
+    "322": "标题菜单的回想剧本：场景 016 在标志 1307 解锁后从指令 316 调用；不是新游戏日程的一环。",
+    "323": "标题菜单的回想剧本：场景 016 在标志 1308 解锁后从指令 326 调用；不是新游戏日程的一环。",
+    "324": "标题菜单的回想剧本：场景 016 在标志 1309 解锁后从指令 346 调用；不是新游戏日程的一环。",
+    "325": "标题菜单的回想剧本：场景 016 在标志 1310 解锁后从指令 356 调用；不是新游戏日程的一环。",
+    "402": "场景可达；以下是汉化字节码跳过的可变姓名版对白，不是缺失的剧情。",
+    "421": "标题菜单的回想剧本：场景 016 在标志 1454 解锁后从指令 376 调用；不是新游戏日程的一环。",
+    "422": "标题菜单的回想剧本：场景 016 在标志 1406 解锁后从指令 366 调用；不是新游戏日程的一环。",
+    "423": "标题菜单的回想剧本：场景 016 在标志 1409 解锁后从指令 386 调用；不是新游戏日程的一环。",
+    "454": "场景可达；以下只有空白消息，不含对白。",
+    "503": "场景可达；以下是汉化字节码跳过的可变姓名版对白，不是缺失的剧情。",
+    "521": "标题菜单的回想剧本：场景 016 在标志 1558 解锁后从指令 396 调用；不是新游戏日程的一环。",
+    "522": "标题菜单的回想剧本：场景 016 在标志 1507 解锁后从指令 416 调用；不是新游戏日程的一环。",
+    "523": "标题菜单的回想剧本：场景 016 在标志 1564 解锁后从指令 426 调用；不是新游戏日程的一环。",
+    "524": "标题菜单的回想剧本：场景 016 在标志 1509 解锁后从指令 406 调用；不是新游戏日程的一环。",
+    "621": "标题菜单的回想剧本：场景 016 在标志 1610 解锁后从指令 436 调用；不是新游戏日程的一环。",
+    "702": "场景可达；以下是汉化字节码跳过的可变姓名版对白，不是缺失的剧情。",
+    "709": "场景可达；以下是汉化字节码跳过的可变姓名版对白，不是缺失的剧情。",
+    "710": "场景可达；以下是汉化字节码跳过的可变姓名版对白，不是缺失的剧情。",
+    "721": "标题菜单的回想剧本：场景 016 在标志 1710 解锁后从指令 446 调用；不是新游戏日程的一环。",
+    "816": "另一个启动提示场景；不是 GAMEEXE.INI 指定的启动场景；未找到任何脚本转入。",
+    "911": "场景可达；以下只有空白消息，不含对白。",
+    "921": "场景可达；以下只有空白消息，不含对白。",
+    "931": "场景可达；以下只有空白消息，不含对白。",
+    "941": "场景可达；以下只有空白消息，不含对白。",
+    "951": "场景可达；以下只有空白消息，不含对白。",
+    "998": "仅含结束游戏指令；未找到任何脚本转入。"
   },
   "reached_message_ids": 15427,
   "appendix_message_ids": 1548,
@@ -111,8 +111,21 @@
   "choice_labels": 125,
   "dispatcher_transfers_match_japanese": true,
   "image_resources": 43,
-  "image_fragments_placed": 137,
+  "original_image_resources": 20,
+  "image_fragments_placed": 152,
   "image_display_sites": [
+    {
+      "scene": 1,
+      "instruction": 4,
+      "asset": "LOGO",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "Load3"
+    },
     {
       "scene": 1,
       "instruction": 8,
@@ -136,6 +149,354 @@
         479
       ],
       "opcode": "Load"
+    },
+    {
+      "scene": 20,
+      "instruction": 1532,
+      "asset": "END02",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 20,
+      "instruction": 1535,
+      "asset": "END02",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 20,
+      "instruction": 2023,
+      "asset": "STAFF01",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 20,
+      "instruction": 2024,
+      "asset": "STAFF02",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 20,
+      "instruction": 2025,
+      "asset": "STAFF03",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 20,
+      "instruction": 2070,
+      "asset": "STAFF04",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "CopySamePos"
+    },
+    {
+      "scene": 20,
+      "instruction": 2071,
+      "asset": "STAFF05",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 20,
+      "instruction": 2072,
+      "asset": "SE_MSS01",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "Load"
+    },
+    {
+      "scene": 20,
+      "instruction": 2080,
+      "asset": "SE_MSS01",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "CopySamePos"
+    },
+    {
+      "scene": 20,
+      "instruction": 2086,
+      "asset": "SE_MSS01",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "CopySamePos"
+    },
+    {
+      "scene": 20,
+      "instruction": 2092,
+      "asset": "SE_MSS01",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "CopySamePos"
+    },
+    {
+      "scene": 20,
+      "instruction": 2098,
+      "asset": "SE_MSS01",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "CopySamePos"
+    },
+    {
+      "scene": 20,
+      "instruction": 2104,
+      "asset": "SE_MSS01",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "CopySamePos"
+    },
+    {
+      "scene": 20,
+      "instruction": 2110,
+      "asset": "SE_MSS01",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "CopySamePos"
+    },
+    {
+      "scene": 20,
+      "instruction": 2116,
+      "asset": "SE_MSS01",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "CopySamePos"
+    },
+    {
+      "scene": 20,
+      "instruction": 2122,
+      "asset": "SE_MSS01",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "CopySamePos"
+    },
+    {
+      "scene": 20,
+      "instruction": 2128,
+      "asset": "SE_MSS01",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "CopySamePos"
+    },
+    {
+      "scene": 20,
+      "instruction": 2132,
+      "asset": "STAFF06",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "CopySamePos"
+    },
+    {
+      "scene": 20,
+      "instruction": 2134,
+      "asset": "STAFF07",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 20,
+      "instruction": 2135,
+      "asset": "STAFF08",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 20,
+      "instruction": 2219,
+      "asset": "STAFF01",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 20,
+      "instruction": 2220,
+      "asset": "STAFF02",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 20,
+      "instruction": 2221,
+      "asset": "STAFF03",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 20,
+      "instruction": 2222,
+      "asset": "STAFF04",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 20,
+      "instruction": 2223,
+      "asset": "STAFF05",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 20,
+      "instruction": 2224,
+      "asset": "STAFF06",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 20,
+      "instruction": 2225,
+      "asset": "STAFF07",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 20,
+      "instruction": 2226,
+      "asset": "STAFF08",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 21,
+      "instruction": 260,
+      "asset": "MESS99",
+      "crop": [
+        43,
+        53,
+        143,
+        72
+      ],
+      "opcode": "CopyNewPos"
     },
     {
       "scene": 101,
@@ -734,6 +1095,18 @@
         99,
         148,
         110
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 210,
+      "instruction": 99,
+      "asset": "SE_MSS01",
+      "crop": [
+        0,
+        0,
+        639,
+        479
       ],
       "opcode": "Load3"
     },
@@ -1994,6 +2367,42 @@
         39,
         468,
         50
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 856,
+      "instruction": 215,
+      "asset": "END01",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 856,
+      "instruction": 217,
+      "asset": "END02",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 856,
+      "instruction": 219,
+      "asset": "END03",
+      "crop": [
+        0,
+        0,
+        639,
+        479
       ],
       "opcode": "Load3"
     },
@@ -3906,6 +4315,1356 @@
       "opcode": "Load3"
     }
   ],
+  "video_resources": 83,
+  "video_frames": 1665,
+  "video_resources_with_chinese_text": 82,
+  "video_resources_without_text": 0,
+  "video_story_resources": 0,
+  "video_appendix_resources": 83,
+  "video_resources_without_sites": [],
+  "video_call_sites": [
+    {
+      "scene": 22,
+      "instruction": 323,
+      "asset": "CM101"
+    },
+    {
+      "scene": 22,
+      "instruction": 326,
+      "asset": "CM102"
+    },
+    {
+      "scene": 22,
+      "instruction": 329,
+      "asset": "CM103"
+    },
+    {
+      "scene": 22,
+      "instruction": 332,
+      "asset": "CM104"
+    },
+    {
+      "scene": 22,
+      "instruction": 335,
+      "asset": "CM105"
+    },
+    {
+      "scene": 22,
+      "instruction": 338,
+      "asset": "CM106"
+    },
+    {
+      "scene": 22,
+      "instruction": 341,
+      "asset": "CM107"
+    },
+    {
+      "scene": 22,
+      "instruction": 344,
+      "asset": "CM108"
+    },
+    {
+      "scene": 22,
+      "instruction": 347,
+      "asset": "CM109"
+    },
+    {
+      "scene": 22,
+      "instruction": 351,
+      "asset": "CM102"
+    },
+    {
+      "scene": 22,
+      "instruction": 354,
+      "asset": "CM103"
+    },
+    {
+      "scene": 22,
+      "instruction": 357,
+      "asset": "CM104"
+    },
+    {
+      "scene": 22,
+      "instruction": 360,
+      "asset": "CM105"
+    },
+    {
+      "scene": 22,
+      "instruction": 363,
+      "asset": "CM106"
+    },
+    {
+      "scene": 22,
+      "instruction": 366,
+      "asset": "CM107"
+    },
+    {
+      "scene": 22,
+      "instruction": 369,
+      "asset": "CM108"
+    },
+    {
+      "scene": 22,
+      "instruction": 372,
+      "asset": "CM109"
+    },
+    {
+      "scene": 22,
+      "instruction": 375,
+      "asset": "CM110"
+    },
+    {
+      "scene": 22,
+      "instruction": 379,
+      "asset": "CM103"
+    },
+    {
+      "scene": 22,
+      "instruction": 382,
+      "asset": "CM104"
+    },
+    {
+      "scene": 22,
+      "instruction": 385,
+      "asset": "CM105"
+    },
+    {
+      "scene": 22,
+      "instruction": 388,
+      "asset": "CM106"
+    },
+    {
+      "scene": 22,
+      "instruction": 391,
+      "asset": "CM107"
+    },
+    {
+      "scene": 22,
+      "instruction": 394,
+      "asset": "CM108"
+    },
+    {
+      "scene": 22,
+      "instruction": 397,
+      "asset": "CM109"
+    },
+    {
+      "scene": 22,
+      "instruction": 400,
+      "asset": "CM110"
+    },
+    {
+      "scene": 22,
+      "instruction": 403,
+      "asset": "CM111"
+    },
+    {
+      "scene": 22,
+      "instruction": 407,
+      "asset": "CM104"
+    },
+    {
+      "scene": 22,
+      "instruction": 410,
+      "asset": "CM105"
+    },
+    {
+      "scene": 22,
+      "instruction": 413,
+      "asset": "CM106"
+    },
+    {
+      "scene": 22,
+      "instruction": 416,
+      "asset": "CM107"
+    },
+    {
+      "scene": 22,
+      "instruction": 419,
+      "asset": "CM108"
+    },
+    {
+      "scene": 22,
+      "instruction": 422,
+      "asset": "CM109"
+    },
+    {
+      "scene": 22,
+      "instruction": 425,
+      "asset": "CM110"
+    },
+    {
+      "scene": 22,
+      "instruction": 428,
+      "asset": "CM111"
+    },
+    {
+      "scene": 22,
+      "instruction": 431,
+      "asset": "CM112"
+    },
+    {
+      "scene": 22,
+      "instruction": 435,
+      "asset": "CM105"
+    },
+    {
+      "scene": 22,
+      "instruction": 438,
+      "asset": "CM106"
+    },
+    {
+      "scene": 22,
+      "instruction": 441,
+      "asset": "CM107"
+    },
+    {
+      "scene": 22,
+      "instruction": 444,
+      "asset": "CM108"
+    },
+    {
+      "scene": 22,
+      "instruction": 447,
+      "asset": "CM109"
+    },
+    {
+      "scene": 22,
+      "instruction": 450,
+      "asset": "CM110"
+    },
+    {
+      "scene": 22,
+      "instruction": 453,
+      "asset": "CM111"
+    },
+    {
+      "scene": 22,
+      "instruction": 456,
+      "asset": "CM112"
+    },
+    {
+      "scene": 22,
+      "instruction": 459,
+      "asset": "CM113"
+    },
+    {
+      "scene": 22,
+      "instruction": 463,
+      "asset": "CM106"
+    },
+    {
+      "scene": 22,
+      "instruction": 466,
+      "asset": "CM107"
+    },
+    {
+      "scene": 22,
+      "instruction": 469,
+      "asset": "CM108"
+    },
+    {
+      "scene": 22,
+      "instruction": 472,
+      "asset": "CM109"
+    },
+    {
+      "scene": 22,
+      "instruction": 475,
+      "asset": "CM110"
+    },
+    {
+      "scene": 22,
+      "instruction": 478,
+      "asset": "CM111"
+    },
+    {
+      "scene": 22,
+      "instruction": 481,
+      "asset": "CM112"
+    },
+    {
+      "scene": 22,
+      "instruction": 484,
+      "asset": "CM113"
+    },
+    {
+      "scene": 22,
+      "instruction": 487,
+      "asset": "CM114"
+    },
+    {
+      "scene": 23,
+      "instruction": 302,
+      "asset": "CM201"
+    },
+    {
+      "scene": 23,
+      "instruction": 305,
+      "asset": "CM202"
+    },
+    {
+      "scene": 23,
+      "instruction": 308,
+      "asset": "CM203"
+    },
+    {
+      "scene": 23,
+      "instruction": 311,
+      "asset": "CM204"
+    },
+    {
+      "scene": 23,
+      "instruction": 314,
+      "asset": "CM205"
+    },
+    {
+      "scene": 23,
+      "instruction": 317,
+      "asset": "CM206"
+    },
+    {
+      "scene": 23,
+      "instruction": 320,
+      "asset": "CM207"
+    },
+    {
+      "scene": 23,
+      "instruction": 323,
+      "asset": "CM208"
+    },
+    {
+      "scene": 23,
+      "instruction": 327,
+      "asset": "CM202"
+    },
+    {
+      "scene": 23,
+      "instruction": 330,
+      "asset": "CM203"
+    },
+    {
+      "scene": 23,
+      "instruction": 333,
+      "asset": "CM204"
+    },
+    {
+      "scene": 23,
+      "instruction": 336,
+      "asset": "CM205"
+    },
+    {
+      "scene": 23,
+      "instruction": 339,
+      "asset": "CM206"
+    },
+    {
+      "scene": 23,
+      "instruction": 342,
+      "asset": "CM207"
+    },
+    {
+      "scene": 23,
+      "instruction": 345,
+      "asset": "CM208"
+    },
+    {
+      "scene": 23,
+      "instruction": 348,
+      "asset": "CM209"
+    },
+    {
+      "scene": 23,
+      "instruction": 352,
+      "asset": "CM203"
+    },
+    {
+      "scene": 23,
+      "instruction": 355,
+      "asset": "CM204"
+    },
+    {
+      "scene": 23,
+      "instruction": 358,
+      "asset": "CM205"
+    },
+    {
+      "scene": 23,
+      "instruction": 361,
+      "asset": "CM206"
+    },
+    {
+      "scene": 23,
+      "instruction": 364,
+      "asset": "CM207"
+    },
+    {
+      "scene": 23,
+      "instruction": 367,
+      "asset": "CM208"
+    },
+    {
+      "scene": 23,
+      "instruction": 370,
+      "asset": "CM209"
+    },
+    {
+      "scene": 23,
+      "instruction": 373,
+      "asset": "CM210"
+    },
+    {
+      "scene": 23,
+      "instruction": 377,
+      "asset": "CM204"
+    },
+    {
+      "scene": 23,
+      "instruction": 380,
+      "asset": "CM205"
+    },
+    {
+      "scene": 23,
+      "instruction": 383,
+      "asset": "CM206"
+    },
+    {
+      "scene": 23,
+      "instruction": 386,
+      "asset": "CM207"
+    },
+    {
+      "scene": 23,
+      "instruction": 389,
+      "asset": "CM208"
+    },
+    {
+      "scene": 23,
+      "instruction": 392,
+      "asset": "CM209"
+    },
+    {
+      "scene": 23,
+      "instruction": 395,
+      "asset": "CM210"
+    },
+    {
+      "scene": 23,
+      "instruction": 398,
+      "asset": "CM211"
+    },
+    {
+      "scene": 23,
+      "instruction": 402,
+      "asset": "CM205"
+    },
+    {
+      "scene": 23,
+      "instruction": 405,
+      "asset": "CM206"
+    },
+    {
+      "scene": 23,
+      "instruction": 408,
+      "asset": "CM207"
+    },
+    {
+      "scene": 23,
+      "instruction": 411,
+      "asset": "CM208"
+    },
+    {
+      "scene": 23,
+      "instruction": 414,
+      "asset": "CM209"
+    },
+    {
+      "scene": 23,
+      "instruction": 417,
+      "asset": "CM210"
+    },
+    {
+      "scene": 23,
+      "instruction": 420,
+      "asset": "CM211"
+    },
+    {
+      "scene": 23,
+      "instruction": 423,
+      "asset": "CM212"
+    },
+    {
+      "scene": 23,
+      "instruction": 427,
+      "asset": "CM206"
+    },
+    {
+      "scene": 23,
+      "instruction": 430,
+      "asset": "CM207"
+    },
+    {
+      "scene": 23,
+      "instruction": 433,
+      "asset": "CM208"
+    },
+    {
+      "scene": 23,
+      "instruction": 436,
+      "asset": "CM209"
+    },
+    {
+      "scene": 23,
+      "instruction": 439,
+      "asset": "CM210"
+    },
+    {
+      "scene": 23,
+      "instruction": 442,
+      "asset": "CM211"
+    },
+    {
+      "scene": 23,
+      "instruction": 445,
+      "asset": "CM212"
+    },
+    {
+      "scene": 23,
+      "instruction": 448,
+      "asset": "CM213"
+    },
+    {
+      "scene": 24,
+      "instruction": 302,
+      "asset": "CM301"
+    },
+    {
+      "scene": 24,
+      "instruction": 305,
+      "asset": "CM302"
+    },
+    {
+      "scene": 24,
+      "instruction": 308,
+      "asset": "CM303"
+    },
+    {
+      "scene": 24,
+      "instruction": 311,
+      "asset": "CM304"
+    },
+    {
+      "scene": 24,
+      "instruction": 314,
+      "asset": "CM305"
+    },
+    {
+      "scene": 24,
+      "instruction": 317,
+      "asset": "CM306"
+    },
+    {
+      "scene": 24,
+      "instruction": 320,
+      "asset": "CM307"
+    },
+    {
+      "scene": 24,
+      "instruction": 323,
+      "asset": "CM308"
+    },
+    {
+      "scene": 24,
+      "instruction": 327,
+      "asset": "CM302"
+    },
+    {
+      "scene": 24,
+      "instruction": 330,
+      "asset": "CM303"
+    },
+    {
+      "scene": 24,
+      "instruction": 333,
+      "asset": "CM304"
+    },
+    {
+      "scene": 24,
+      "instruction": 336,
+      "asset": "CM305"
+    },
+    {
+      "scene": 24,
+      "instruction": 339,
+      "asset": "CM306"
+    },
+    {
+      "scene": 24,
+      "instruction": 342,
+      "asset": "CM307"
+    },
+    {
+      "scene": 24,
+      "instruction": 345,
+      "asset": "CM308"
+    },
+    {
+      "scene": 24,
+      "instruction": 348,
+      "asset": "CM310"
+    },
+    {
+      "scene": 24,
+      "instruction": 352,
+      "asset": "CM303"
+    },
+    {
+      "scene": 24,
+      "instruction": 355,
+      "asset": "CM304"
+    },
+    {
+      "scene": 24,
+      "instruction": 358,
+      "asset": "CM305"
+    },
+    {
+      "scene": 24,
+      "instruction": 361,
+      "asset": "CM306"
+    },
+    {
+      "scene": 24,
+      "instruction": 364,
+      "asset": "CM307"
+    },
+    {
+      "scene": 24,
+      "instruction": 367,
+      "asset": "CM308"
+    },
+    {
+      "scene": 24,
+      "instruction": 370,
+      "asset": "CM310"
+    },
+    {
+      "scene": 24,
+      "instruction": 373,
+      "asset": "CM311"
+    },
+    {
+      "scene": 24,
+      "instruction": 377,
+      "asset": "CM304"
+    },
+    {
+      "scene": 24,
+      "instruction": 380,
+      "asset": "CM305"
+    },
+    {
+      "scene": 24,
+      "instruction": 383,
+      "asset": "CM306"
+    },
+    {
+      "scene": 24,
+      "instruction": 386,
+      "asset": "CM307"
+    },
+    {
+      "scene": 24,
+      "instruction": 389,
+      "asset": "CM308"
+    },
+    {
+      "scene": 24,
+      "instruction": 392,
+      "asset": "CM310"
+    },
+    {
+      "scene": 24,
+      "instruction": 395,
+      "asset": "CM311"
+    },
+    {
+      "scene": 24,
+      "instruction": 398,
+      "asset": "CM312"
+    },
+    {
+      "scene": 24,
+      "instruction": 402,
+      "asset": "CM305"
+    },
+    {
+      "scene": 24,
+      "instruction": 405,
+      "asset": "CM306"
+    },
+    {
+      "scene": 24,
+      "instruction": 408,
+      "asset": "CM307"
+    },
+    {
+      "scene": 24,
+      "instruction": 411,
+      "asset": "CM308"
+    },
+    {
+      "scene": 24,
+      "instruction": 414,
+      "asset": "CM310"
+    },
+    {
+      "scene": 24,
+      "instruction": 417,
+      "asset": "CM311"
+    },
+    {
+      "scene": 24,
+      "instruction": 420,
+      "asset": "CM312"
+    },
+    {
+      "scene": 24,
+      "instruction": 423,
+      "asset": "CM313"
+    },
+    {
+      "scene": 24,
+      "instruction": 427,
+      "asset": "CM306"
+    },
+    {
+      "scene": 24,
+      "instruction": 430,
+      "asset": "CM307"
+    },
+    {
+      "scene": 24,
+      "instruction": 433,
+      "asset": "CM308"
+    },
+    {
+      "scene": 24,
+      "instruction": 436,
+      "asset": "CM310"
+    },
+    {
+      "scene": 24,
+      "instruction": 439,
+      "asset": "CM311"
+    },
+    {
+      "scene": 24,
+      "instruction": 442,
+      "asset": "CM312"
+    },
+    {
+      "scene": 24,
+      "instruction": 445,
+      "asset": "CM313"
+    },
+    {
+      "scene": 24,
+      "instruction": 448,
+      "asset": "CM314"
+    },
+    {
+      "scene": 25,
+      "instruction": 323,
+      "asset": "CM401"
+    },
+    {
+      "scene": 25,
+      "instruction": 326,
+      "asset": "CM402"
+    },
+    {
+      "scene": 25,
+      "instruction": 329,
+      "asset": "CM403"
+    },
+    {
+      "scene": 25,
+      "instruction": 332,
+      "asset": "CM404"
+    },
+    {
+      "scene": 25,
+      "instruction": 335,
+      "asset": "CM405"
+    },
+    {
+      "scene": 25,
+      "instruction": 338,
+      "asset": "CM406"
+    },
+    {
+      "scene": 25,
+      "instruction": 341,
+      "asset": "CM407"
+    },
+    {
+      "scene": 25,
+      "instruction": 344,
+      "asset": "CM408"
+    },
+    {
+      "scene": 25,
+      "instruction": 347,
+      "asset": "CM409"
+    },
+    {
+      "scene": 25,
+      "instruction": 351,
+      "asset": "CM402"
+    },
+    {
+      "scene": 25,
+      "instruction": 354,
+      "asset": "CM403"
+    },
+    {
+      "scene": 25,
+      "instruction": 357,
+      "asset": "CM404"
+    },
+    {
+      "scene": 25,
+      "instruction": 360,
+      "asset": "CM405"
+    },
+    {
+      "scene": 25,
+      "instruction": 363,
+      "asset": "CM406"
+    },
+    {
+      "scene": 25,
+      "instruction": 366,
+      "asset": "CM407"
+    },
+    {
+      "scene": 25,
+      "instruction": 369,
+      "asset": "CM408"
+    },
+    {
+      "scene": 25,
+      "instruction": 372,
+      "asset": "CM409"
+    },
+    {
+      "scene": 25,
+      "instruction": 375,
+      "asset": "CM410"
+    },
+    {
+      "scene": 25,
+      "instruction": 379,
+      "asset": "CM403"
+    },
+    {
+      "scene": 25,
+      "instruction": 382,
+      "asset": "CM404"
+    },
+    {
+      "scene": 25,
+      "instruction": 385,
+      "asset": "CM405"
+    },
+    {
+      "scene": 25,
+      "instruction": 388,
+      "asset": "CM406"
+    },
+    {
+      "scene": 25,
+      "instruction": 391,
+      "asset": "CM407"
+    },
+    {
+      "scene": 25,
+      "instruction": 394,
+      "asset": "CM408"
+    },
+    {
+      "scene": 25,
+      "instruction": 397,
+      "asset": "CM409"
+    },
+    {
+      "scene": 25,
+      "instruction": 400,
+      "asset": "CM410"
+    },
+    {
+      "scene": 25,
+      "instruction": 403,
+      "asset": "CM411"
+    },
+    {
+      "scene": 25,
+      "instruction": 407,
+      "asset": "CM404"
+    },
+    {
+      "scene": 25,
+      "instruction": 410,
+      "asset": "CM405"
+    },
+    {
+      "scene": 25,
+      "instruction": 413,
+      "asset": "CM406"
+    },
+    {
+      "scene": 25,
+      "instruction": 416,
+      "asset": "CM407"
+    },
+    {
+      "scene": 25,
+      "instruction": 419,
+      "asset": "CM408"
+    },
+    {
+      "scene": 25,
+      "instruction": 422,
+      "asset": "CM409"
+    },
+    {
+      "scene": 25,
+      "instruction": 425,
+      "asset": "CM410"
+    },
+    {
+      "scene": 25,
+      "instruction": 428,
+      "asset": "CM411"
+    },
+    {
+      "scene": 25,
+      "instruction": 431,
+      "asset": "CM412"
+    },
+    {
+      "scene": 25,
+      "instruction": 435,
+      "asset": "CM405"
+    },
+    {
+      "scene": 25,
+      "instruction": 438,
+      "asset": "CM406"
+    },
+    {
+      "scene": 25,
+      "instruction": 441,
+      "asset": "CM407"
+    },
+    {
+      "scene": 25,
+      "instruction": 444,
+      "asset": "CM408"
+    },
+    {
+      "scene": 25,
+      "instruction": 447,
+      "asset": "CM409"
+    },
+    {
+      "scene": 25,
+      "instruction": 450,
+      "asset": "CM410"
+    },
+    {
+      "scene": 25,
+      "instruction": 453,
+      "asset": "CM411"
+    },
+    {
+      "scene": 25,
+      "instruction": 456,
+      "asset": "CM412"
+    },
+    {
+      "scene": 25,
+      "instruction": 459,
+      "asset": "CM413"
+    },
+    {
+      "scene": 25,
+      "instruction": 463,
+      "asset": "CM406"
+    },
+    {
+      "scene": 25,
+      "instruction": 466,
+      "asset": "CM407"
+    },
+    {
+      "scene": 25,
+      "instruction": 469,
+      "asset": "CM408"
+    },
+    {
+      "scene": 25,
+      "instruction": 472,
+      "asset": "CM409"
+    },
+    {
+      "scene": 25,
+      "instruction": 475,
+      "asset": "CM410"
+    },
+    {
+      "scene": 25,
+      "instruction": 478,
+      "asset": "CM411"
+    },
+    {
+      "scene": 25,
+      "instruction": 481,
+      "asset": "CM412"
+    },
+    {
+      "scene": 25,
+      "instruction": 484,
+      "asset": "CM413"
+    },
+    {
+      "scene": 25,
+      "instruction": 487,
+      "asset": "CM414"
+    },
+    {
+      "scene": 26,
+      "instruction": 302,
+      "asset": "CM501"
+    },
+    {
+      "scene": 26,
+      "instruction": 305,
+      "asset": "CM502"
+    },
+    {
+      "scene": 26,
+      "instruction": 308,
+      "asset": "CM503"
+    },
+    {
+      "scene": 26,
+      "instruction": 311,
+      "asset": "CM504"
+    },
+    {
+      "scene": 26,
+      "instruction": 314,
+      "asset": "CM505"
+    },
+    {
+      "scene": 26,
+      "instruction": 317,
+      "asset": "CM506"
+    },
+    {
+      "scene": 26,
+      "instruction": 320,
+      "asset": "CM507"
+    },
+    {
+      "scene": 26,
+      "instruction": 323,
+      "asset": "CM508"
+    },
+    {
+      "scene": 26,
+      "instruction": 327,
+      "asset": "CM502"
+    },
+    {
+      "scene": 26,
+      "instruction": 330,
+      "asset": "CM503"
+    },
+    {
+      "scene": 26,
+      "instruction": 333,
+      "asset": "CM504"
+    },
+    {
+      "scene": 26,
+      "instruction": 336,
+      "asset": "CM505"
+    },
+    {
+      "scene": 26,
+      "instruction": 339,
+      "asset": "CM506"
+    },
+    {
+      "scene": 26,
+      "instruction": 342,
+      "asset": "CM507"
+    },
+    {
+      "scene": 26,
+      "instruction": 345,
+      "asset": "CM508"
+    },
+    {
+      "scene": 26,
+      "instruction": 348,
+      "asset": "CM509"
+    },
+    {
+      "scene": 26,
+      "instruction": 352,
+      "asset": "CM503"
+    },
+    {
+      "scene": 26,
+      "instruction": 355,
+      "asset": "CM504"
+    },
+    {
+      "scene": 26,
+      "instruction": 358,
+      "asset": "CM505"
+    },
+    {
+      "scene": 26,
+      "instruction": 361,
+      "asset": "CM506"
+    },
+    {
+      "scene": 26,
+      "instruction": 364,
+      "asset": "CM507"
+    },
+    {
+      "scene": 26,
+      "instruction": 367,
+      "asset": "CM508"
+    },
+    {
+      "scene": 26,
+      "instruction": 370,
+      "asset": "CM509"
+    },
+    {
+      "scene": 26,
+      "instruction": 373,
+      "asset": "CM510"
+    },
+    {
+      "scene": 26,
+      "instruction": 377,
+      "asset": "CM504"
+    },
+    {
+      "scene": 26,
+      "instruction": 380,
+      "asset": "CM505"
+    },
+    {
+      "scene": 26,
+      "instruction": 383,
+      "asset": "CM506"
+    },
+    {
+      "scene": 26,
+      "instruction": 386,
+      "asset": "CM507"
+    },
+    {
+      "scene": 26,
+      "instruction": 389,
+      "asset": "CM508"
+    },
+    {
+      "scene": 26,
+      "instruction": 392,
+      "asset": "CM509"
+    },
+    {
+      "scene": 26,
+      "instruction": 395,
+      "asset": "CM510"
+    },
+    {
+      "scene": 26,
+      "instruction": 398,
+      "asset": "CM511"
+    },
+    {
+      "scene": 26,
+      "instruction": 402,
+      "asset": "CM505"
+    },
+    {
+      "scene": 26,
+      "instruction": 405,
+      "asset": "CM506"
+    },
+    {
+      "scene": 26,
+      "instruction": 408,
+      "asset": "CM507"
+    },
+    {
+      "scene": 26,
+      "instruction": 411,
+      "asset": "CM508"
+    },
+    {
+      "scene": 26,
+      "instruction": 414,
+      "asset": "CM509"
+    },
+    {
+      "scene": 26,
+      "instruction": 417,
+      "asset": "CM510"
+    },
+    {
+      "scene": 26,
+      "instruction": 420,
+      "asset": "CM511"
+    },
+    {
+      "scene": 26,
+      "instruction": 423,
+      "asset": "CM512"
+    },
+    {
+      "scene": 26,
+      "instruction": 427,
+      "asset": "CM506"
+    },
+    {
+      "scene": 26,
+      "instruction": 430,
+      "asset": "CM507"
+    },
+    {
+      "scene": 26,
+      "instruction": 433,
+      "asset": "CM508"
+    },
+    {
+      "scene": 26,
+      "instruction": 436,
+      "asset": "CM509"
+    },
+    {
+      "scene": 26,
+      "instruction": 439,
+      "asset": "CM510"
+    },
+    {
+      "scene": 26,
+      "instruction": 442,
+      "asset": "CM511"
+    },
+    {
+      "scene": 26,
+      "instruction": 445,
+      "asset": "CM512"
+    },
+    {
+      "scene": 26,
+      "instruction": 448,
+      "asset": "CM513"
+    },
+    {
+      "scene": 27,
+      "instruction": 129,
+      "asset": "CM601"
+    },
+    {
+      "scene": 27,
+      "instruction": 133,
+      "asset": "CM602"
+    },
+    {
+      "scene": 27,
+      "instruction": 137,
+      "asset": "CM603"
+    },
+    {
+      "scene": 27,
+      "instruction": 141,
+      "asset": "CM604"
+    },
+    {
+      "scene": 27,
+      "instruction": 145,
+      "asset": "CM605"
+    },
+    {
+      "scene": 28,
+      "instruction": 129,
+      "asset": "CM701"
+    },
+    {
+      "scene": 28,
+      "instruction": 133,
+      "asset": "CM702"
+    },
+    {
+      "scene": 28,
+      "instruction": 137,
+      "asset": "CM703"
+    },
+    {
+      "scene": 28,
+      "instruction": 141,
+      "asset": "CM704"
+    },
+    {
+      "scene": 28,
+      "instruction": 145,
+      "asset": "CM705"
+    },
+    {
+      "scene": 29,
+      "instruction": 152,
+      "asset": "CM801"
+    },
+    {
+      "scene": 29,
+      "instruction": 156,
+      "asset": "CM802"
+    },
+    {
+      "scene": 29,
+      "instruction": 160,
+      "asset": "CM803"
+    },
+    {
+      "scene": 29,
+      "instruction": 164,
+      "asset": "CM804"
+    },
+    {
+      "scene": 29,
+      "instruction": 168,
+      "asset": "CM805"
+    },
+    {
+      "scene": 29,
+      "instruction": 172,
+      "asset": "CM806"
+    }
+  ],
+  "video_call_sites_match_japanese": true,
   "enabled_choices_without_destination": [],
   "unexecuted_archive_menus": [],
   "terminals": [
@@ -3956,35 +5715,35 @@
       1,
       20,
       "return-to-menu",
-      13
+      2
     ],
     [
       11,
       2,
       20,
       "return-to-menu",
-      13
+      2
     ],
     [
       11,
       3,
       20,
       "return-to-menu",
-      13
+      2
     ],
     [
       11,
       4,
       20,
       "return-to-menu",
-      13
+      2
     ],
     [
       11,
       5,
       20,
       "return-to-menu",
-      13
+      2
     ]
   ]
 }

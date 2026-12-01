@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 from adieu_flow import Program, State, walk
-from adieu_script import GAME
+from adieu_tools import GAME, ChineseArchive
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,7 +17,7 @@ FRONT = """# 对你说再见 ～comment te dire adieu～
 
 汉化版 011 跳过原版姓名输入，保存 `aaaa`／`bbbb` 作为占位。正文的姓名变量采用原版默认名「人見広介」。保留汉化原有用字、标点和缺漏；452/2 的日文对白在汉化包中为空，不补译。空消息只留下源码标记。
 
-本作含令人不适的描写。序章取自游戏的起始场景；正文从场景 020 出发，分别模拟两种游戏设定值。图片文字依据脚本中的显示指令和源图裁切插入。未定位的剧本、图片文字、系统资料及原版主题歌见附录；未定位不等于死代码。本版未与 Windows 实机逐条比对。
+本作含令人不适的描写。序章取自游戏的起始场景；正文从场景 020 出发，分别模拟两种游戏设定值。图片文字依据脚本中的显示指令和源图裁切插入；汉化补丁没有替换的原版图片文字保留原文。回想剧本、鉴赏界面的 AVI 滚动标题、未定位的图片文字、系统资料及原版主题歌见附录。本版未与 Windows 实机逐条比对。
 
 """
 
@@ -53,7 +53,7 @@ def chapter_title(name):
     if name == 'prologue':
         return '序章'
     if name == 'appendix':
-        return '附录：未定位剧本、图中文字与其他资料'
+        return '附录：回想剧本、未定位内容、图中文字与其他资料'
     group, n = name.split('-')
     return f'第 {int(n)} 天' if group == 'day' else f'{ROUTES[int(n) - 1]}路线（第九天起）'
 
@@ -118,11 +118,13 @@ def collect(program, catalog, max_events):
                     displays.add((key, ip, name, crop or (), program.code[key][ip][1]))
                 for strip, line in fragments:
                     images.add((name, strip))
-                    rank = position(state, key)
-                    sections.setdefault((ch, rank, key), state.title.strip())
                     # The same animation may repaint a strip several times.
-                    label = (name, strip, state.previous_message if state.previous_message[:1] == (key,) else ())
+                    label = (name, strip, ch if key == 20 else '',
+                             state.previous_message if state.previous_message[:1] == (key,) else ())
                     slot = by_scene[key].setdefault(('image', label), ip)
+                    if key == 20 and slot != ip:
+                        continue
+                    sections.setdefault((ch, position(state, key), key), state.title.strip())
                     by_scene[key][(slot, 0, label)] = ('image', (name, line))
             elif kind == 'choice':
                 key = chapter_menu(key, ch)
@@ -158,6 +160,18 @@ def dispatcher_transfers(program):
     return [op[1:] for op in program.code[20] if isinstance(op, list) and op[0] == 'JumpToScene']
 
 
+def movie_sites(program):
+    sites = defaultdict(dict)
+    for sid, ops in program.code.items():
+        for ip, op in enumerate(ops):
+            if not isinstance(op, list) or op[0] != 'Sound' or not op[1].startswith('Movie'):
+                continue
+            if op[:2] != ['Sound', 'MovieLoop'] or op[2][:2] != ['Literal', '.']:
+                raise ValueError(f'unsupported movie instruction at {sid}/{ip}: {op}')
+            sites[sid].setdefault(op[2][2].upper(), []).append(ip)
+    return sites
+
+
 def emit(script, out, max_events):
     data = {row['scene_id']: {int(k): v for k, v in row['messages'].items()}
             for row in map(json.loads, (script / 'script.jsonl').read_text(encoding='utf-8').splitlines())}
@@ -165,7 +179,24 @@ def emit(script, out, max_events):
     japanese = Program(script / 'jp', chinese=False)
     if dispatcher_transfers(program) != dispatcher_transfers(japanese) or program.closure() != japanese.closure():
         raise ValueError('Chinese and Japanese dispatcher transfers or scene closure differ')
-    catalog = load_catalog(ROOT / 'data' / 'cn_image_text.json')
+    movies = json.loads((ROOT / 'data' / 'cn_video_text.json').read_text(encoding='utf-8'))
+    archive = ChineseArchive((GAME / 'adieu_cn.DAT').read_bytes())
+    movie_assets = {path.stem.upper() for path in archive.entries if path.suffix.lower() == '.avi'}
+    if movie_assets != movies.keys():
+        raise ValueError('movie transcription inventory differs from archive')
+    gallery_movies = movie_sites(program)
+    if gallery_movies != movie_sites(japanese):
+        raise ValueError('Chinese and Japanese movie call sites differ')
+    if gallery_movies.keys() & program.story:
+        raise ValueError('a movie instruction is in the story graph, not in the gallery')
+    called_movies = {name for entries in gallery_movies.values() for name in entries}
+    if called_movies - movie_assets:
+        raise ValueError(f'missing movie resources: {sorted(called_movies - movie_assets)}')
+    localized_catalog = load_catalog(ROOT / 'data' / 'cn_image_text.json')
+    original_catalog = load_catalog(ROOT / 'data' / 'original_image_text.json')
+    if localized_catalog.keys() & original_catalog.keys():
+        raise ValueError('an original-image transcription would override a localized asset')
+    catalog = {**localized_catalog, **original_catalog}
     sections, menus, by_scene, destinations, scenes, messages, images, terminals, displays = collect(program, catalog, max_events)
     files, anchors = defaultdict(list), {}
     printed_messages, printed_choices, canonical = set(), set(), {}
@@ -188,6 +219,8 @@ def emit(script, out, max_events):
         text = replace_name(data[sid][mid])
         if text.strip():
             append(ch, text)
+        elif (sid, mid) == (452, 2):
+            append(ch, '〔编注：汉化包在此处没有对白，未补译。〕')
 
     def body_menu(ch, key, entries):
         if key in printed_choices:
@@ -243,36 +276,68 @@ def emit(script, out, max_events):
                 append(ch, '（返回标题菜单）' if value == 'return-to-menu' else '（本分支结束）')
             else:
                 name, line = value
+                if sid == 20 and token[2] != ch:
+                    continue
                 if sid == 21:
                     printed_ui.add((slot, token))
                 append(ch, f'<!-- {name}, SEEN{sid:03}:{slot} -->\n' +
-                       '\n'.join(f'> {line}' for line in line.splitlines()))
+                       '\\\n'.join(f'> {line}' for line in line.splitlines()))
 
     appendix = 'appendix'
     unplaced = set(data) - scenes - {20}
     outside = set(data) - program.closure()
     menu_only = program.closure() - program.story
+    recollections = {}
+    for i, op in enumerate(program.code[16]):
+        if isinstance(op, list) and op[:2] == ['JumpToScene', 'Call']:
+            guard = program.code[16][i - 3]
+            if guard[0] != 'Condition' or guard[1][1][0] != 'BitEq' or guard[1][1][2] != ['1', 'Const']:
+                raise ValueError(f'unexpected recollection guard at 016/{i}')
+            recollections[int(op[-1][0])] = (i, int(guard[1][1][1][0]))
+    incoming = {int(op[-1][0]) for scene in program.code.values() for op in scene
+                if isinstance(op, list) and op[0] == 'JumpToScene'}
     reasons = {}
+    printed_movies = set()
     for sid, scene_messages in sorted(data.items()):
         missing = sorted(mid for mid in scene_messages if (sid, mid) not in printed_messages)
         if sid in unplaced or missing:
             append(appendix, f'### 场景 {sid:03}')
-            if sid == 998:
-                reason = '空场景，且没有任何脚本转入。'
-            elif sid in outside:
-                reason = '不在故事静态调用图中，也不是 GAMEEXE.INI 指定的启动场景；未找到任何脚本转入。'
+            if sid == 998 and sid not in incoming:
+                reason = '仅含结束游戏指令；未找到任何脚本转入。'
+            elif sid in outside and sid not in incoming:
+                purpose = {30: '另一个补充资料菜单', 816: '另一个启动提示场景'}.get(sid)
+                reason = (f'{purpose}；' if purpose else '') + '不是 GAMEEXE.INI 指定的启动场景；未找到任何脚本转入。'
+            elif sid in recollections:
+                instruction, flag = recollections[sid]
+                reason = f'标题菜单的回想剧本：场景 016 在标志 {flag} 解锁后从指令 {instruction} 调用；不是新游戏日程的一环。'
             elif sid in menu_only:
-                reason = '标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。'
+                reason = '标题菜单、游戏设置或鉴赏界面；这段脚本没有编号正文对白。'
             elif sid in unplaced:
                 reason = '故事静态调用图中存在转入，但已模拟状态未触发；不判定为死代码。'
             else:
-                reason = '场景可达，但以下消息指令未在已模拟状态中执行。'
+                reason = ('场景可达；以下只有空白消息，不含对白。'
+                          if all(not scene_messages[mid].strip() for mid in missing)
+                          else '场景可达；以下是汉化字节码跳过的可变姓名版对白，不是缺失的剧情。')
             reasons[sid] = reason
             append(appendix, reason)
             if not missing:
                 append(appendix, '没有未归档的编号对白。')
             for mid in missing:
                 body_message(appendix, sid, mid)
+            if sid in gallery_movies:
+                append(appendix, '**鉴赏界面的 AVI 滚动标题**（循环播放，括号内为本场景的指令索引）')
+                captions = []
+                for name, indices in gallery_movies[sid].items():
+                    slots = '、'.join(str(i) for i in indices)
+                    captions.append(f'- `{name}.avi`（`MovieLoop` {slots}）：{movies[name]["text"]}')
+                    printed_movies.add(name)
+                append(appendix, '\n'.join(captions))
+    if printed_movies != called_movies:
+        raise ValueError('a gallery movie site was omitted from the appendix')
+    if unlocated_movies := movie_assets - printed_movies:
+        append(appendix, '## 未定位的 AVI 滚动标题')
+        for name in sorted(unlocated_movies):
+            append(appendix, f'- `{name}.avi`（未找到播放指令）：{movies[name]["text"]}')
     executed_menus = {key[:2] for key in menus}
     for (sid, ip), index in program.menu_ids.items():
         key = (sid, index)
@@ -287,7 +352,8 @@ def emit(script, out, max_events):
                          if (name, -i) not in images)
         remaining.extend(f'同 {ref}。' for ref in record.get('same_as', []))
         if remaining:
-            append(appendix, f'### {name}\n\n' + '\n\n'.join(remaining))
+            source = '（原版未替换）' if name in original_catalog else ''
+            append(appendix, f'### {name}{source}\n\n' + '\n\n'.join(remaining))
     append(appendix, '## 系统资料与主题歌')
     ini = program.ini
     if not re.search(rb'^#SEEN_START=001\s*$', ini, re.M):
@@ -342,9 +408,20 @@ def emit(script, out, max_events):
                  choice_labels=sum(len(program.menu_labels[id(program.code[sid][ip])])
                                    for sid, ip in program.menu_ids),
                  dispatcher_transfers_match_japanese=True,
-                 image_resources=len(catalog), image_fragments_placed=len(images),
+                 image_resources=len(localized_catalog), original_image_resources=len(original_catalog),
+                 image_fragments_placed=len(images),
                  image_display_sites=[dict(scene=s, instruction=ip, asset=name, crop=crop, opcode=op)
                                       for s, ip, name, crop, op in sorted(displays)],
+                 video_resources=len(movie_assets), video_frames=sum(row['frames'] for row in movies.values()),
+                 video_resources_with_chinese_text=sum(bool(re.search(r'[\u3400-\u9fff]', row['text']))
+                                                       for row in movies.values()),
+                 video_resources_without_text=sum(not row['text'] for row in movies.values()),
+                 video_story_resources=0, video_appendix_resources=len(movies),
+                 video_resources_without_sites=sorted(unlocated_movies),
+                 video_call_sites=[dict(scene=sid, instruction=ip, asset=name)
+                                   for sid, entries in sorted(gallery_movies.items())
+                                   for ip, name in sorted((ip, name) for name, ips in entries.items() for ip in ips)],
+                 video_call_sites_match_japanese=True,
                  enabled_choices_without_destination=[(*key, i) for key, (_, active) in sorted(menus.items())
                                                       for i in sorted(active) if not destinations[key, i]],
                  unexecuted_archive_menus=sorted(expected_menus - executed_menus),
