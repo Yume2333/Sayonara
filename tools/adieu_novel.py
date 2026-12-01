@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 from adieu_flow import Program, State, walk
-from adieu_script import GAME, ChineseArchive
+from adieu_script import GAME
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,7 +17,7 @@ FRONT = """# 对你说再见 ～comment te dire adieu～
 
 汉化版 011 跳过原版姓名输入，保存 `aaaa`／`bbbb` 作为占位。正文的姓名变量采用原版默认名「人見広介」。保留汉化原有用字、标点和缺漏；452/2 的日文对白在汉化包中为空，不补译。空消息只留下源码标记。
 
-本作含令人不适的描写。本版是暂定编排：步进器以两种通关标志模拟字节码，但没有与实机逐条核对；如设定了搜索上限，后到的分支可能尚未展开。未定位的剧本、图片转写、系统资料及原版主题歌见附录；「未定位」不等于死代码。
+本作含令人不适的描写。序章取自游戏的起始场景；正文从场景 020 出发，分别模拟两种游戏设定值。图片文字依据脚本中的显示指令和源图裁切插入。未定位的剧本、图片文字、系统资料及原版主题歌见附录；未定位不等于死代码。本版未与 Windows 实机逐条比对。
 
 """
 
@@ -34,8 +34,9 @@ def load_catalog(source):
 
 
 def crop_text(record, crop):
-    if crop is None:
-        return [(None, t) for t in record.get('full', [])]
+    if crop is None or crop == (0, 0, 639, 479):
+        return ([(-i, t) for i, t in enumerate(record.get('full', []), 1)]
+                + [(i, row[4]) for i, row in enumerate(record['strips'])])
     x0, y0, x1, y1 = crop
     return [(i, row[4]) for i, row in enumerate(record['strips'])
             if min(x1, row[2]) - max(x0, row[0]) >= (row[2] - row[0]) * .75
@@ -49,6 +50,8 @@ def chapter(state):
 
 
 def chapter_title(name):
+    if name == 'prologue':
+        return '序章'
     if name == 'appendix':
         return '附录：未定位剧本、图中文字与其他资料'
     group, n = name.split('-')
@@ -81,12 +84,13 @@ def section_anchor(ch, sid, rank):
 def collect(program, catalog, max_events):
     sections, menus = {}, {}
     scenes, messages, images, terminals = set(), set(), set(), Counter()
+    displays = set()
     destinations = defaultdict(Counter)
     by_scene = defaultdict(dict)
-    for completed in (0, 1):
+    for start, completed in ((1, 0), (20, 0), (20, 1)):
         pending = None
-        for state, (kind, key, value) in islice(walk(program, completed, catalog), max_events):
-            ch = chapter(state)
+        for state, (kind, key, value) in islice(walk(program, completed, catalog, start), max_events):
+            ch = 'prologue' if start == 1 else chapter(state)
             if kind == 'option':
                 pending = ((*key, ch) if key[0] == 21 else key, value)
                 continue
@@ -105,12 +109,15 @@ def collect(program, catalog, max_events):
                 by_scene[key][(state.ip - 1, 1, target)] = ('message', value)
             elif kind == 'image':
                 ip, name, crop = value
-                for strip, line in crop_text(catalog[name], crop):
+                fragments = crop_text(catalog[name], crop)
+                if fragments:
+                    displays.add((key, ip, name, crop or (), program.code[key][ip][1]))
+                for strip, line in fragments:
                     images.add((name, strip))
                     rank = position(state, key)
                     sections.setdefault((ch, rank, key), state.title.strip())
                     # The same animation may repaint a strip several times.
-                    label = (name, strip, state.previous_message)
+                    label = (name, strip, state.previous_message if state.previous_message[:1] == (key,) else ())
                     slot = by_scene[key].setdefault(('image', label), ip)
                     by_scene[key][(slot, 0, label)] = ('image', (name, line))
             elif kind == 'choice':
@@ -125,11 +132,15 @@ def collect(program, catalog, max_events):
                 by_scene[key[0]][(state.ip - 1, 2, target)] = ('choice', key)
             elif kind == 'end':
                 terminals[(state.day, state.route, key, str(value))] += 1
+                rank = len(program.code[key]) + (value == 'return-to-menu')
+                sections.setdefault((ch, rank, key), state.title.strip())
+                target = section_anchor(ch, key, rank)
+                by_scene[key][(rank, 3, target)] = ('end', value)
             if pending and target:
                 menu, ix = pending
                 destinations[menu, ix][target] += 1
                 pending = None
-    return sections, menus, by_scene, destinations, scenes, messages, images, terminals
+    return sections, menus, by_scene, destinations, scenes, messages, images, terminals, displays
 
 
 def replace_name(text):
@@ -137,7 +148,7 @@ def replace_name(text):
 
 
 def transcription_block(text):
-    return '\n'.join(line.rstrip() for line in text.splitlines()).strip()
+    return '\n'.join(line.rstrip() for line in text.rstrip('\x1a\r\n').splitlines()).strip()
 
 
 def dispatcher_transfers(program):
@@ -152,7 +163,7 @@ def emit(script, out, max_events):
     if dispatcher_transfers(program) != dispatcher_transfers(japanese) or program.closure() != japanese.closure():
         raise ValueError('Chinese and Japanese dispatcher transfers or scene closure differ')
     catalog = load_catalog(ROOT / 'data' / 'cn_image_text.json')
-    sections, menus, by_scene, destinations, scenes, messages, images, terminals = collect(program, catalog, max_events)
+    sections, menus, by_scene, destinations, scenes, messages, images, terminals, displays = collect(program, catalog, max_events)
     files, anchors = defaultdict(list), {}
     printed_messages, printed_choices, canonical = set(), set(), {}
     printed_ui = set()
@@ -187,8 +198,10 @@ def emit(script, out, max_events):
             if targets:
                 links = '、'.join(f'[[{target}|分支 {i}]]' for i, target in enumerate(targets, 1))
                 append(ch, f'- {title} → {links}')
-            elif key in menus and index not in menus[key][1]:
-                append(ch, f'- {title}（已模拟的状态中未启用）')
+            elif key not in menus:
+                append(ch, f'- {title}（该菜单没有在模拟路径上执行）')
+            elif index not in menus[key][1]:
+                append(ch, f'- {title}（该选项的字节码条件未满足）')
             else:
                 append(ch, f'- {title}（本次未定位到后续）')
 
@@ -219,6 +232,8 @@ def emit(script, out, max_events):
                     append(ch, f'同 [[{choice_anchor(value)}|选项]]。')
                 else:
                     body_menu(ch, value, menus[value][0])
+            elif event == 'end':
+                append(ch, '（返回标题菜单）' if value == 'return-to-menu' else '（本分支结束）')
             else:
                 name, line = value
                 if sid == 21:
@@ -228,10 +243,25 @@ def emit(script, out, max_events):
 
     appendix = 'appendix'
     unplaced = set(data) - scenes - {20}
+    outside = set(data) - program.closure()
+    menu_only = program.closure() - program.story
+    reasons = {}
     for sid, scene_messages in sorted(data.items()):
         missing = sorted(mid for mid in scene_messages if (sid, mid) not in printed_messages)
         if sid in unplaced or missing:
             append(appendix, f'### 场景 {sid:03}')
+            if sid == 998:
+                reason = '空场景，且没有任何脚本转入。'
+            elif sid in outside:
+                reason = '不在故事静态调用图中，也不是 GAMEEXE.INI 指定的启动场景；未找到任何脚本转入。'
+            elif sid in menu_only:
+                reason = '标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。'
+            elif sid in unplaced:
+                reason = '故事静态调用图中存在转入，但已模拟状态未触发；不判定为死代码。'
+            else:
+                reason = '场景可达，但以下消息指令未在已模拟状态中执行。'
+            reasons[sid] = reason
+            append(appendix, reason)
             if not missing:
                 append(appendix, '没有未归档的编号对白。')
             for mid in missing:
@@ -245,14 +275,15 @@ def emit(script, out, max_events):
     append(appendix, '## 图片文字（未定位条目及界面资源）')
     for name, record in catalog.items():
         remaining = [row[4] for i, row in enumerate(record['strips']) if (name, i) not in images]
-        if (name, None) not in images:
-            remaining.extend(record.get('full', []))
+        remaining.extend(line for i, line in enumerate(record.get('full', []), 1)
+                         if (name, -i) not in images)
         remaining.extend(f'同 {ref}。' for ref in record.get('same_as', []))
         if remaining:
             append(appendix, f'### {name}\n\n' + '\n\n'.join(remaining))
     append(appendix, '## 系统资料与主题歌')
-    archive = ChineseArchive((GAME / 'adieu_cn.DAT').read_bytes())
-    ini = archive.read(next(path for path in archive.entries if path.name == 'GAMEEXE.INI'))
+    ini = program.ini
+    if not re.search(rb'^#SEEN_START=001\s*$', ini, re.M):
+        raise ValueError('unexpected start scene in localized GAMEEXE.INI')
     append(appendix, '### 汉化包 GAMEEXE.INI\n\n```ini\n' +
            transcription_block(ini.decode('gb18030')) + '\n```')
     for asset in [GAME / '请读我.txt', *sorted((GAME / 'OMAKE').glob('*.txt'))]:
@@ -278,7 +309,7 @@ def emit(script, out, max_events):
             return f'[{label}]({href}#{target})'
         return re.sub(r'\[\[([^|\]]+)\|([^\]]+)\]\]', link, content)
 
-    ordered = sorted(files, key=lambda ch: (ch == 'appendix', ch.startswith('route-'), ch))
+    ordered = sorted(files, key=lambda ch: (ch != 'prologue', ch == 'appendix', ch.startswith('route-'), ch))
     chapter_dir = out / 'chapters'
     chapter_dir.mkdir(parents=True, exist_ok=True)
     full = [FRONT, '## 目录\n']
@@ -296,13 +327,19 @@ def emit(script, out, max_events):
     (out / 'README.md').write_text('\n'.join(index) + '\n', encoding='utf-8')
     (out / 'full.md').write_text('\n'.join(full) + '\n', encoding='utf-8')
     stats = dict(chapters=len(ordered) - 1, placed_scenes=len(scenes | {20}), unplaced_scenes=sorted(unplaced),
-                 max_events_per_initial_state=max_events, static_outside_020=sorted(set(data) - program.closure()),
+                 max_events_per_initial_state=max_events, static_outside_020=sorted(outside),
+                 appendix_scene_reasons=reasons,
                  reached_message_ids=len(messages), appendix_message_ids=len(expected - messages),
                  message_ids=len(printed_messages), choice_menus=len(expected_menus),
                  choice_labels=sum(len(program.menu_labels[id(program.code[sid][ip])])
                                    for sid, ip in program.menu_ids),
                  dispatcher_transfers_match_japanese=True,
                  image_resources=len(catalog), image_fragments_placed=len(images),
+                 image_display_sites=[dict(scene=s, instruction=ip, asset=name, crop=crop, opcode=op)
+                                      for s, ip, name, crop, op in sorted(displays)],
+                 enabled_choices_without_destination=[(*key, i) for key, (_, active) in sorted(menus.items())
+                                                      for i in sorted(active) if not destinations[key, i]],
+                 unexecuted_archive_menus=sorted(expected_menus - menus.keys()),
                  terminals=[list(k) + [n] for k, n in sorted(terminals.items())])
     (out / 'verification.json').write_text(json.dumps(stats, ensure_ascii=False, indent=2) + '\n',
                                            encoding='utf-8')
@@ -317,7 +354,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--script', type=Path, default=Path('build/script'))
     parser.add_argument('--out', type=Path, default=ROOT / 'novel')
-    parser.add_argument('--max-events', type=int, default=250000,
+    parser.add_argument('--max-events', type=int, default=0,
                         help='event budget per initial state; 0 disables the budget')
     args = parser.parse_args()
     emit(args.script, args.out, args.max_events or None)

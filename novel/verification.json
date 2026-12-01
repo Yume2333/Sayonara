@@ -1,8 +1,7 @@
 {
-  "chapters": 14,
-  "placed_scenes": 120,
+  "chapters": 15,
+  "placed_scenes": 180,
   "unplaced_scenes": [
-    1,
     10,
     11,
     12,
@@ -18,89 +17,30 @@
     29,
     30,
     36,
-    50,
-    52,
-    53,
-    54,
-    55,
-    56,
-    57,
-    58,
-    59,
     121,
     122,
     123,
-    137,
-    152,
-    153,
-    156,
-    158,
-    203,
-    208,
-    209,
-    210,
     221,
     222,
     223,
-    238,
-    252,
-    253,
-    262,
-    263,
-    266,
-    267,
     321,
     322,
     323,
     324,
     325,
-    337,
-    352,
-    404,
-    405,
-    406,
-    407,
-    408,
-    409,
-    410,
     421,
     422,
     423,
-    451,
-    452,
-    453,
-    454,
-    504,
-    505,
-    506,
-    507,
-    508,
-    509,
-    510,
     521,
     522,
     523,
     524,
-    551,
-    552,
-    553,
-    555,
-    556,
-    557,
-    558,
-    561,
-    562,
-    563,
-    564,
     621,
     721,
     816,
-    871,
-    873,
-    900,
     998
   ],
-  "max_events_per_initial_state": 250000,
+  "max_events_per_initial_state": null,
   "static_outside_020": [
     1,
     30,
@@ -108,49 +48,1771 @@
     816,
     998
   ],
-  "reached_message_ids": 9510,
-  "appendix_message_ids": 7465,
+  "appendix_scene_reasons": {
+    "10": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "11": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "12": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "13": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "16": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "22": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "23": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "24": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "25": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "26": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "27": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "28": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "29": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "30": "不在故事静态调用图中，也不是 GAMEEXE.INI 指定的启动场景；未找到任何脚本转入。",
+    "32": "场景可达，但以下消息指令未在已模拟状态中执行。",
+    "36": "不在故事静态调用图中，也不是 GAMEEXE.INI 指定的启动场景；未找到任何脚本转入。",
+    "53": "场景可达，但以下消息指令未在已模拟状态中执行。",
+    "58": "场景可达，但以下消息指令未在已模拟状态中执行。",
+    "109": "场景可达，但以下消息指令未在已模拟状态中执行。",
+    "121": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "122": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "123": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "157": "场景可达，但以下消息指令未在已模拟状态中执行。",
+    "202": "场景可达，但以下消息指令未在已模拟状态中执行。",
+    "221": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "222": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "223": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "321": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "322": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "323": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "324": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "325": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "402": "场景可达，但以下消息指令未在已模拟状态中执行。",
+    "421": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "422": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "423": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "454": "场景可达，但以下消息指令未在已模拟状态中执行。",
+    "503": "场景可达，但以下消息指令未在已模拟状态中执行。",
+    "521": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "522": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "523": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "524": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "621": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "702": "场景可达，但以下消息指令未在已模拟状态中执行。",
+    "709": "场景可达，但以下消息指令未在已模拟状态中执行。",
+    "710": "场景可达，但以下消息指令未在已模拟状态中执行。",
+    "721": "标题、存读档或鉴赏系统的场景；不属于序章或新游戏故事流程。",
+    "816": "不在故事静态调用图中，也不是 GAMEEXE.INI 指定的启动场景；未找到任何脚本转入。",
+    "911": "场景可达，但以下消息指令未在已模拟状态中执行。",
+    "921": "场景可达，但以下消息指令未在已模拟状态中执行。",
+    "931": "场景可达，但以下消息指令未在已模拟状态中执行。",
+    "941": "场景可达，但以下消息指令未在已模拟状态中执行。",
+    "951": "场景可达，但以下消息指令未在已模拟状态中执行。",
+    "998": "空场景，且没有任何脚本转入。"
+  },
+  "reached_message_ids": 15427,
+  "appendix_message_ids": 1548,
   "message_ids": 16975,
   "choice_menus": 27,
   "choice_labels": 125,
   "dispatcher_transfers_match_japanese": true,
   "image_resources": 43,
-  "image_fragments_placed": 61,
+  "image_fragments_placed": 117,
+  "image_display_sites": [
+    {
+      "scene": 1,
+      "instruction": 8,
+      "asset": "ATTEN",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 19,
+      "instruction": 0,
+      "asset": "MESS81",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "Load"
+    },
+    {
+      "scene": 208,
+      "instruction": 439,
+      "asset": "SE_MSS02",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 236,
+      "instruction": 76,
+      "asset": "SE_MSS02",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 852,
+      "instruction": 7,
+      "asset": "SE_MSS02",
+      "crop": [
+        0,
+        0,
+        639,
+        479
+      ],
+      "opcode": "Load3"
+    },
+    {
+      "scene": 900,
+      "instruction": 10,
+      "asset": "MESS01",
+      "crop": [
+        1,
+        1,
+        230,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 14,
+      "asset": "MESS01",
+      "crop": [
+        1,
+        31,
+        230,
+        59
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 18,
+      "asset": "MESS01",
+      "crop": [
+        1,
+        61,
+        230,
+        89
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 22,
+      "asset": "MESS01",
+      "crop": [
+        1,
+        91,
+        230,
+        119
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 24,
+      "asset": "MESS01",
+      "crop": [
+        251,
+        1,
+        480,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 26,
+      "asset": "MESS01",
+      "crop": [
+        251,
+        31,
+        480,
+        59
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 28,
+      "asset": "MESS01",
+      "crop": [
+        251,
+        61,
+        480,
+        89
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 36,
+      "asset": "MESS01",
+      "crop": [
+        1,
+        1,
+        230,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 38,
+      "asset": "MESS01",
+      "crop": [
+        251,
+        91,
+        480,
+        119
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 40,
+      "asset": "MESS01",
+      "crop": [
+        1,
+        211,
+        300,
+        299
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 42,
+      "asset": "MESS01",
+      "crop": [
+        1,
+        301,
+        300,
+        389
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 44,
+      "asset": "MESS01",
+      "crop": [
+        311,
+        211,
+        610,
+        299
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 56,
+      "asset": "MESS01",
+      "crop": [
+        1,
+        1,
+        230,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 58,
+      "asset": "MESS01",
+      "crop": [
+        1,
+        391,
+        580,
+        419
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 60,
+      "asset": "MESS01",
+      "crop": [
+        1,
+        421,
+        580,
+        449
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 77,
+      "asset": "MESS02",
+      "crop": [
+        0,
+        0,
+        639,
+        90
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 81,
+      "asset": "MESS02",
+      "crop": [
+        0,
+        92,
+        639,
+        182
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 83,
+      "asset": "MESS02",
+      "crop": [
+        0,
+        184,
+        639,
+        274
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 87,
+      "asset": "MESS02",
+      "crop": [
+        0,
+        368,
+        639,
+        458
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 102,
+      "asset": "MESS03",
+      "crop": [
+        0,
+        0,
+        639,
+        90
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 104,
+      "asset": "MESS03",
+      "crop": [
+        0,
+        92,
+        639,
+        182
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 108,
+      "asset": "MESS03",
+      "crop": [
+        0,
+        184,
+        639,
+        274
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 112,
+      "asset": "MESS03",
+      "crop": [
+        0,
+        368,
+        639,
+        458
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 127,
+      "asset": "MESS04",
+      "crop": [
+        1,
+        1,
+        440,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 129,
+      "asset": "MESS04",
+      "crop": [
+        1,
+        31,
+        440,
+        59
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 131,
+      "asset": "MESS04",
+      "crop": [
+        1,
+        61,
+        440,
+        89
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 135,
+      "asset": "MESS04",
+      "crop": [
+        1,
+        91,
+        440,
+        119
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 149,
+      "asset": "MESS04",
+      "crop": [
+        1,
+        121,
+        440,
+        149
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 151,
+      "asset": "MESS04",
+      "crop": [
+        1,
+        151,
+        440,
+        179
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 163,
+      "asset": "MESS04",
+      "crop": [
+        1,
+        181,
+        440,
+        209
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 167,
+      "asset": "MESS04",
+      "crop": [
+        1,
+        211,
+        540,
+        239
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 179,
+      "asset": "MESS04",
+      "crop": [
+        1,
+        241,
+        440,
+        269
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 181,
+      "asset": "MESS04",
+      "crop": [
+        1,
+        271,
+        440,
+        299
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 274,
+      "asset": "MESS04",
+      "crop": [
+        1,
+        301,
+        440,
+        329
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 302,
+      "asset": "MESS05",
+      "crop": [
+        1,
+        121,
+        440,
+        149
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 304,
+      "asset": "MESS05",
+      "crop": [
+        1,
+        151,
+        540,
+        179
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 900,
+      "instruction": 310,
+      "asset": "MESS05",
+      "crop": [
+        1,
+        181,
+        440,
+        209
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 15,
+      "asset": "MESS11",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 19,
+      "asset": "MESS11",
+      "crop": [
+        1,
+        31,
+        350,
+        59
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 30,
+      "asset": "MESS11",
+      "crop": [
+        1,
+        61,
+        350,
+        89
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 43,
+      "asset": "MESS11",
+      "crop": [
+        1,
+        91,
+        350,
+        119
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 56,
+      "asset": "MESS11",
+      "crop": [
+        1,
+        121,
+        350,
+        149
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 60,
+      "asset": "MESS11",
+      "crop": [
+        1,
+        151,
+        350,
+        179
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 62,
+      "asset": "MESS11",
+      "crop": [
+        1,
+        181,
+        350,
+        209
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 64,
+      "asset": "MESS11",
+      "crop": [
+        1,
+        211,
+        350,
+        239
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 66,
+      "asset": "MESS11",
+      "crop": [
+        1,
+        241,
+        350,
+        269
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 68,
+      "asset": "MESS11",
+      "crop": [
+        1,
+        271,
+        350,
+        299
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 79,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 81,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        326,
+        397,
+        386
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 90,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 92,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        388,
+        397,
+        448
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 101,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 103,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        31,
+        350,
+        59
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 111,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 156,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 158,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        61,
+        350,
+        89
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 160,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        91,
+        350,
+        119
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 162,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        121,
+        350,
+        149
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 164,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        151,
+        350,
+        179
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 166,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        181,
+        350,
+        209
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 911,
+      "instruction": 170,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        211,
+        350,
+        239
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 15,
+      "asset": "MESS21",
+      "crop": [
+        1,
+        1,
+        250,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 19,
+      "asset": "MESS21",
+      "crop": [
+        1,
+        31,
+        250,
+        59
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 30,
+      "asset": "MESS21",
+      "crop": [
+        1,
+        61,
+        250,
+        89
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 41,
+      "asset": "MESS21",
+      "crop": [
+        1,
+        91,
+        250,
+        119
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 54,
+      "asset": "MESS21",
+      "crop": [
+        1,
+        121,
+        250,
+        149
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 65,
+      "asset": "MESS21",
+      "crop": [
+        1,
+        151,
+        250,
+        179
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 67,
+      "asset": "MESS21",
+      "crop": [
+        261,
+        1,
+        510,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 69,
+      "asset": "MESS21",
+      "crop": [
+        1,
+        211,
+        439,
+        270
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 71,
+      "asset": "MESS21",
+      "crop": [
+        1,
+        272,
+        439,
+        331
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 73,
+      "asset": "MESS21",
+      "crop": [
+        1,
+        333,
+        439,
+        392
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 75,
+      "asset": "MESS21",
+      "crop": [
+        261,
+        31,
+        510,
+        59
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 86,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 88,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        326,
+        397,
+        386
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 97,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 99,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        388,
+        397,
+        448
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 108,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 110,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        450,
+        500,
+        478
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 921,
+      "instruction": 118,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 15,
+      "asset": "MESS31",
+      "crop": [
+        1,
+        1,
+        300,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 19,
+      "asset": "MESS31",
+      "crop": [
+        1,
+        31,
+        300,
+        59
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 23,
+      "asset": "MESS31",
+      "crop": [
+        1,
+        61,
+        300,
+        89
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 34,
+      "asset": "MESS31",
+      "crop": [
+        1,
+        91,
+        300,
+        119
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 45,
+      "asset": "MESS31",
+      "crop": [
+        1,
+        121,
+        300,
+        149
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 58,
+      "asset": "MESS31",
+      "crop": [
+        311,
+        1,
+        610,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 69,
+      "asset": "MESS31",
+      "crop": [
+        311,
+        31,
+        610,
+        59
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 71,
+      "asset": "MESS31",
+      "crop": [
+        311,
+        61,
+        610,
+        89
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 73,
+      "asset": "MESS31",
+      "crop": [
+        1,
+        151,
+        450,
+        179
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 75,
+      "asset": "MESS31",
+      "crop": [
+        1,
+        181,
+        450,
+        209
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 77,
+      "asset": "MESS31",
+      "crop": [
+        1,
+        211,
+        450,
+        239
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 79,
+      "asset": "MESS31",
+      "crop": [
+        1,
+        241,
+        450,
+        269
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 90,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 92,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        326,
+        397,
+        386
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 101,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 103,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        388,
+        397,
+        448
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 112,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 931,
+      "instruction": 114,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        450,
+        500,
+        478
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 15,
+      "asset": "MESS41",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 19,
+      "asset": "MESS41",
+      "crop": [
+        1,
+        31,
+        350,
+        59
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 23,
+      "asset": "MESS41",
+      "crop": [
+        1,
+        61,
+        350,
+        89
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 25,
+      "asset": "MESS41",
+      "crop": [
+        1,
+        361,
+        500,
+        389
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 36,
+      "asset": "MESS41",
+      "crop": [
+        1,
+        91,
+        350,
+        119
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 47,
+      "asset": "MESS41",
+      "crop": [
+        1,
+        121,
+        350,
+        149
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 60,
+      "asset": "MESS41",
+      "crop": [
+        1,
+        151,
+        350,
+        179
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 64,
+      "asset": "MESS41",
+      "crop": [
+        1,
+        181,
+        350,
+        209
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 66,
+      "asset": "MESS41",
+      "crop": [
+        1,
+        211,
+        350,
+        239
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 68,
+      "asset": "MESS41",
+      "crop": [
+        1,
+        241,
+        350,
+        269
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 70,
+      "asset": "MESS41",
+      "crop": [
+        1,
+        271,
+        350,
+        299
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 72,
+      "asset": "MESS41",
+      "crop": [
+        1,
+        301,
+        350,
+        329
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 74,
+      "asset": "MESS41",
+      "crop": [
+        1,
+        331,
+        350,
+        359
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 85,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 87,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        326,
+        397,
+        386
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 96,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 98,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        388,
+        397,
+        448
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 107,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 109,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        31,
+        350,
+        59
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 941,
+      "instruction": 117,
+      "asset": "MESS12",
+      "crop": [
+        1,
+        1,
+        350,
+        29
+      ],
+      "opcode": "LoadEffect"
+    },
+    {
+      "scene": 951,
+      "instruction": 21,
+      "asset": "MESS51",
+      "crop": [
+        1,
+        1,
+        550,
+        29
+      ],
+      "opcode": "LoadEffect3"
+    },
+    {
+      "scene": 951,
+      "instruction": 24,
+      "asset": "MESS51",
+      "crop": [
+        1,
+        31,
+        550,
+        59
+      ],
+      "opcode": "LoadEffect3"
+    },
+    {
+      "scene": 951,
+      "instruction": 37,
+      "asset": "MESS51",
+      "crop": [
+        1,
+        61,
+        550,
+        89
+      ],
+      "opcode": "LoadEffect3"
+    },
+    {
+      "scene": 951,
+      "instruction": 40,
+      "asset": "MESS51",
+      "crop": [
+        1,
+        91,
+        550,
+        119
+      ],
+      "opcode": "LoadEffect3"
+    },
+    {
+      "scene": 951,
+      "instruction": 52,
+      "asset": "MESS51",
+      "crop": [
+        1,
+        121,
+        550,
+        149
+      ],
+      "opcode": "LoadEffect3"
+    },
+    {
+      "scene": 951,
+      "instruction": 55,
+      "asset": "MESS51",
+      "crop": [
+        1,
+        151,
+        550,
+        179
+      ],
+      "opcode": "LoadEffect3"
+    },
+    {
+      "scene": 951,
+      "instruction": 67,
+      "asset": "MESS51",
+      "crop": [
+        1,
+        181,
+        550,
+        209
+      ],
+      "opcode": "LoadEffect3"
+    },
+    {
+      "scene": 951,
+      "instruction": 81,
+      "asset": "MESS51",
+      "crop": [
+        1,
+        211,
+        550,
+        270
+      ],
+      "opcode": "LoadEffect3"
+    },
+    {
+      "scene": 951,
+      "instruction": 95,
+      "asset": "MESS51",
+      "crop": [
+        1,
+        272,
+        550,
+        300
+      ],
+      "opcode": "LoadEffect3"
+    },
+    {
+      "scene": 951,
+      "instruction": 109,
+      "asset": "MESS51",
+      "crop": [
+        1,
+        302,
+        550,
+        330
+      ],
+      "opcode": "LoadEffect3"
+    },
+    {
+      "scene": 951,
+      "instruction": 131,
+      "asset": "MESS51",
+      "crop": [
+        1,
+        332,
+        550,
+        360
+      ],
+      "opcode": "LoadEffect3"
+    },
+    {
+      "scene": 951,
+      "instruction": 147,
+      "asset": "MESS51",
+      "crop": [
+        1,
+        362,
+        550,
+        390
+      ],
+      "opcode": "LoadEffect3"
+    },
+    {
+      "scene": 951,
+      "instruction": 163,
+      "asset": "MESS51",
+      "crop": [
+        1,
+        392,
+        550,
+        420
+      ],
+      "opcode": "LoadEffect3"
+    }
+  ],
+  "enabled_choices_without_destination": [],
+  "unexecuted_archive_menus": [],
   "terminals": [
+    [
+      1,
+      0,
+      900,
+      "return-to-menu",
+      1
+    ],
+    [
+      9,
+      1,
+      20,
+      "game-end",
+      84
+    ],
     [
       9,
       2,
       20,
       "game-end",
-      6
+      96
+    ],
+    [
+      9,
+      3,
+      20,
+      "game-end",
+      88
     ],
     [
       9,
       4,
       20,
       "game-end",
-      4
+      88
     ],
     [
       9,
       5,
       20,
       "game-end",
-      4
+      88
     ],
     [
       11,
       1,
       20,
       "return-to-menu",
-      96
+      2
+    ],
+    [
+      11,
+      2,
+      20,
+      "return-to-menu",
+      2
     ],
     [
       11,
       3,
       20,
       "return-to-menu",
-      192
+      2
+    ],
+    [
+      11,
+      4,
+      20,
+      "return-to-menu",
+      2
+    ],
+    [
+      11,
+      5,
+      20,
+      "return-to-menu",
+      2
     ]
   ]
 }

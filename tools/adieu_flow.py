@@ -1,10 +1,11 @@
 """Walk the AVG32 story dispatcher and record the order of its branches."""
-from collections import defaultdict
+from collections import defaultdict, deque
 from dataclasses import dataclass, field
 import operator
 from pathlib import Path
+import re
 
-from adieu_script import decode_text, fields, labels, raw_text, sexp
+from adieu_script import GAME, ChineseArchive, decode_text, fields, labels, raw_text, sexp
 
 
 OPS = {'Eq': operator.eq, 'NotEq': operator.ne, 'Lt': operator.lt,
@@ -27,7 +28,6 @@ class State:
     route: int = 0
     title_ip: int = 0
     buffers: dict = field(default_factory=dict)
-    last_image: str = ''
     previous_message: tuple = ()
 
     def value(self, operand):
@@ -46,7 +46,7 @@ class State:
     def fork(self):
         return State(self.sid, self.ip, self.stack, self.words.copy(), self.bits.copy(),
                      self.completed, self.day, self.title, self.route, self.title_ip,
-                     self.buffers.copy(), self.last_image, self.previous_message)
+                     self.buffers.copy(), self.previous_message)
 
 
 def condition(state, expr):
@@ -86,11 +86,17 @@ class Program:
     def __init__(self, folder, chinese=True):
         self.chinese = chinese
         self.decode = localized if chinese else str
+        if chinese:
+            archive = ChineseArchive((GAME / 'adieu_cn.DAT').read_bytes())
+            self.ini = archive.read(next(path for path in archive.entries if path.name == 'GAMEEXE.INI'))
+        else:
+            self.ini = (GAME / 'GAMEEXE.INI').read_bytes()
+        self.effects = {int(n): tuple(map(int, coords.split(b',')))
+                        for n, coords in re.findall(rb'^#SEL\.(\d+)=(\d+,\d+,\d+,\d+),', self.ini, re.M)}
         self.code = {}
         self.labels = {}
         self.menu_ids = {}
         self.menu_labels = {}
-        self.read_words = set()
         for file in sorted(folder.glob('SEEN*.adieu')):
             sid = int(file.stem[4:])
             ops, offsets = [], {}
@@ -100,8 +106,7 @@ class Program:
             self.code[sid], self.labels[sid] = ops, offsets
         if 20 not in self.code:
             raise ValueError(f'SEEN020 missing from {folder}')
-        self.story = self.closure(stop_at_menu=True)
-        bit_reads, entry_writes = defaultdict(set), defaultdict(set)
+        self.story = self.closure(stop_at_menu=True) | {1, 900}
         for sid, ops in self.code.items():
             for ip, op in enumerate(ops):
                 if not isinstance(op, list):
@@ -114,22 +119,21 @@ class Program:
                          [node[1:] for node in row if node[0] == 'Condition'])
                         for row in self.menu_rows(op)
                     ]
-                if sid not in self.story:
-                    continue
-                if op[0] == 'Condition':
-                    self.record_reads(op[1], sid, bit_reads)
-                elif op[:2] == ['Choice', 'Choice']:
-                    for row in self.menu_rows(op):
-                        for node in row:
-                            if node[0] == 'Condition':
-                                self.record_reads(node[1:], sid, bit_reads)
-                elif op[0] in ('SetVal', 'AddValSelf'):
-                    self.read_words.add(int(op[2][0]))
-                elif ip == 0 and op[0] == 'SetFlag':
-                    entry_writes[int(op[1][0])].add(sid)
         self.location_menu = next(self.code[sid][ip] for sid, ip in self.menu_ids
                                   if sid == 20 and self.code[sid][ip][2][0] == '100')
-        self.read_bits = {bit for bit, readers in bit_reads.items() if readers - entry_writes[bit]}
+        self.live = self.live_variables()
+        self.next_story = {}
+        self.next_display = {}
+        for sid in self.story:
+            ops = self.code[sid]
+            for projection, graphic in ((self.next_story, False), (self.next_display, True)):
+                next_ip = len(ops)
+                positions = [next_ip] * (next_ip + 1)
+                for ip in range(len(ops) - 1, -1, -1):
+                    if self.story_op(ops[ip], graphic):
+                        next_ip = ip
+                    positions[ip] = next_ip
+                projection[sid] = positions
 
     def closure(self, stop_at_menu=False):
         pending, seen = [20], set()
@@ -143,16 +147,120 @@ class Program:
                            and not (stop_at_menu and op[1] == 'Jump' and int(op[-1][0]) in (10, 11)))
         return seen
 
-    def record_reads(self, expr, sid, bit_reads):
+    @staticmethod
+    def condition_reads(expr):
+        reads = set()
         for term in expr:
-            if isinstance(term, list) and term[0].startswith(('Flag', 'Bit')):
-                name, lhs, rhs = term
+            if isinstance(term, list):
+                name, (lhs, lk), (rhs, rk) = term
+                lhs, rhs = int(lhs), int(rhs)
                 if name.startswith('Bit'):
-                    bit_reads[int(lhs[0])].add(sid)
-                else:
-                    self.read_words.add(int(lhs[0]))
+                    reads.add(~lhs)
+                elif name.startswith('Flag') or lk == 'Var':
+                    reads.add(lhs)
                 if name.startswith('Flag') and not name.endswith('Const'):
-                    self.read_words.add(int(rhs[0]))
+                    reads.add(rhs)
+                if rk == 'Var':
+                    reads.add(rhs)
+        return reads
+
+    @staticmethod
+    def story_op(op, graphic):
+        return isinstance(op, list) and (
+            op[0] in {'Condition', 'Jump', 'Call', 'JumpToScene', 'Return', 'SetFlag',
+                      'SetVal', 'SetValLiteral', 'AddValSelf', 'SetMulti', 'TextZenkaku',
+                      'SetValRandom', 'SetFlagRandom', *ARITH}
+            or op[:2] in (['Choice', 'Choice'], ['System', 'SetTitle'], ['SystemVar', 'GetGameSpeckInit'],
+                           ['SystemVar', 'SetGameSpeckInit'], ['AreaBuffer', 'GetClickedArea2'])
+            or op == ['System', '.', 'GameEnd']
+            or graphic and op[0] in ('Graphics', 'Buffer'))
+
+    def live_variables(self):
+        # Return edges include every call site, not just the active call stack.
+        callers, locals_, predecessors = defaultdict(set), defaultdict(set), defaultdict(set)
+        for sid in self.story:
+            for ip, op in enumerate(self.code[sid]):
+                if not isinstance(op, list):
+                    continue
+                if op[:2] == ['JumpToScene', 'Call']:
+                    target, mode = op[-1]
+                    if mode != 'Const':
+                        raise ValueError(f'unresolved scene call operand: {sid}/{ip}: {op}')
+                    callers[int(target)].add((sid, ip + 1))
+                elif op[0] == 'Call':
+                    locals_[sid].add((sid, ip + 1))
+
+        live, kills, dependencies = {}, {}, {}
+        for sid in self.story:
+            for ip, op in enumerate(self.code[sid]):
+                node = sid, ip
+                edges = {(sid, ip + 1)}
+                reads, writes = set(), set()
+                if isinstance(op, list):
+                    name, *args = op
+                    if name == 'Condition':
+                        reads.update(self.condition_reads(args[0]))
+                        edges.add((sid, self.labels[sid][args[1][-1]]))
+                    elif name in ('Jump', 'Call'):
+                        if name == 'Jump':
+                            edges.clear()
+                        edges.add((sid, self.labels[sid][args[-1]]))
+                    elif name == 'JumpToScene':
+                        target, mode = args[-1]
+                        if mode != 'Const':
+                            raise ValueError(f'unresolved scene transfer operand: {sid}/{ip}: {op}')
+                        if args[0] == 'Jump':
+                            edges.clear()
+                        if int(target) in self.story:
+                            edges.add((int(target), 0))
+                    elif name == 'Return' and args[-1] != 'ClearStack':
+                        edges = locals_[sid] if args[-1] == 'SameScene' else callers[sid]
+                    elif name in ('SetVal', 'SetValLiteral', 'SetFlag', 'AddValSelf', *ARITH):
+                        (dest, dk), (src, sk) = args
+                        dest, src = int(dest), int(src)
+                        if dk == 'Const':
+                            writes.add(~dest if name == 'SetFlag' else dest)
+                        else:
+                            reads.add(dest)
+                        if name in ARITH or name == 'AddValSelf':
+                            reads.add(dest)
+                        if name in ('SetVal', 'AddValSelf') or sk == 'Var':
+                            reads.add(src)
+                        if dk == 'Const':
+                            dependencies[node], reads = reads, set()
+                    elif name == 'SetMulti' and all(a[1] == 'Const' for a in args[1:]):
+                        writes.update(~k if args[0] == 'Bit' else k
+                                      for k in range(int(args[1][0]), int(args[2][0]) + 1))
+                    elif op[:2] == ['Choice', 'Choice']:
+                        writes.add(int(args[1][0]))
+                        for _, conditions in self.menu_labels[id(op)]:
+                            for expr in conditions:
+                                reads.update(self.condition_reads(expr))
+                    elif op[:2] == ['SystemVar', 'GetGameSpeckInit']:
+                        writes.add(int(args[-1][0]))
+                    elif op[:2] == ['AreaBuffer', 'GetClickedArea2']:
+                        writes.update((37, 38, 39) if sid == 21 else (35, 37, 39))
+                        if sid == 21:
+                            reads.update((68, 60, 61, 62, 63, 64, 66))
+                    elif name in ('Graphics', 'Buffer'):
+                        reads.update(int(a[0]) for arg in args for a in
+                                     ([arg] if isinstance(arg, list) and arg[-1:] == ['Var']
+                                      else arg[1:] if isinstance(arg, list) else [])
+                                     if isinstance(a, list) and a[-1:] == ['Var'])
+                live[node], kills[node] = reads, writes
+                for target in edges:
+                    predecessors[target].add(node)
+        queue = deque(node for node, reads in live.items() if reads)
+        while queue:
+            node = queue.popleft()
+            for parent in predecessors[node]:
+                extra = live[node] - kills[parent] - live[parent]
+                if kills[parent] & live[node] and parent in dependencies:
+                    extra |= dependencies[parent] - live[parent]
+                if extra:
+                    live[parent].update(extra)
+                    queue.append(parent)
+        return live
 
     @staticmethod
     def menu_rows(op):
@@ -166,48 +274,64 @@ class Program:
     def jump(self, state, label):
         state.ip = self.labels[state.sid][label]
 
-    def snapshot(self, state):
-        return (state.sid, state.ip, state.stack, state.completed, state.day, state.title, state.route,
-                frozenset((k, v) for k, v in state.words.items() if k in self.read_words),
-                frozenset((k, v) for k, v in state.bits.items() if k in self.read_bits))
+    def snapshot(self, state, before=False):
+        live = self.live[state.sid, state.ip if before else state.ip - 1]
+        words = state.words
+        # The dispatcher only compares the first two visit counters to each
+        # other, and only tests the other three for equality with three.
+        counts = (
+            (words.get(10, 0) - words.get(11, 0), *(min(words.get(k, 0), 4) for k in (12, 13, 14)))
+            if state.day <= 6 and live & {10, 11, 12, 13, 14} else ()
+        )
+        return (state.sid, state.ip, state.stack, state.completed, state.day, state.title_ip, state.route,
+                counts, tuple(words.get(k, 0) for k in live if k >= 0 and k not in (10, 11, 12, 13, 14)),
+                frozenset((k, v) for k, v in state.bits.items() if ~k in live))
 
     def image(self, state, op):
         kind, variant, *args = op
         if kind == 'Graphics':
-            if variant in ('LoadToBuf', 'LoadToBuf2') and args[0][0] == 'Literal':
-                state.last_image = args[0][-1]
-                state.buffers[state.value(args[1])] = state.last_image
-            elif variant in ('Load', 'Load3') and args[0][0] == 'Literal':
-                return args[0][-1], None
-            elif variant == 'LoadEffect':
+            if variant in ('LoadToBuf', 'LoadToBuf2', 'LoadToBuf3') and args[0][0] == 'Literal':
+                name, dst = args[0][-1], state.value(args[1])
+                state.buffers[dst] = state.buffers.get(1) if name.startswith(('?', '*')) else name
+                if dst == 0:
+                    return state.buffers[dst], None
+            elif variant in ('Load', 'Load2', 'Load3') and args[0][0] == 'Literal':
+                if args[0][-1] != '?':
+                    state.buffers[1] = args[0][-1]
+                return state.buffers.get(1), self.effects[state.value(args[1])]
+            elif variant in ('LoadEffect', 'LoadEffect2', 'LoadEffect3'):
                 d = fields(args)
                 name = d['file'][-1]
                 if name == '?':
-                    name = state.buffers.get(1, state.last_image)
+                    name = state.buffers.get(1)
+                else:
+                    state.buffers[1] = name
                 crop = tuple(state.value(d[key]) for key in ('sx1', 'sy1', 'sx2', 'sy2'))
                 return name, crop
-        elif kind == 'Buffer' and variant == 'CopyNewPos':
+        elif kind == 'Buffer' and variant in ('CopyNewPos', 'CopyNewPosMask'):
             d = fields(args)
             src, dst = state.value(d['srcpdt']), state.value(d['dstpdt'])
             name = state.buffers.get(src)
             if dst == 0 and name:
                 crop = tuple(state.value(d[key]) for key in ('srcx1', 'srcy1', 'srcx2', 'srcy2'))
                 return name, crop
-            if dst != 0 and src != dst and dst in state.buffers:
-                state.buffers.pop(dst)
+            if dst != 0 and src != dst:
+                state.buffers.pop(dst, None)
         return None
 
-    def advance(self, state, image_names):
+    def advance(self, state, image_names, checkpoints=None):
         """Yield events up to a choice or a terminal instruction."""
         budget = 200_000
+        projection = self.next_display if image_names else self.next_story
         while budget:
             budget -= 1
-            sid, ip = state.sid, state.ip
+            sid = state.sid
+            ip = projection[sid][state.ip]
             if ip == len(self.code[sid]):
                 yield 'end', sid, 'eof'
                 return
             op = self.code[sid][ip]
-            state.ip += 1
+            state.ip = ip + 1
             if not isinstance(op, list):
                 continue
             name, *args = op
@@ -229,6 +353,13 @@ class Program:
                     yield 'end', sid, 'return-to-menu'
                     return
                 yield 'scene', state.sid, state.title
+                if checkpoints is not None and sid == 20 and state.sid != 21:
+                    key = (self.snapshot(state, before=True),
+                           tuple(sorted((k, v) for k, v in state.buffers.items() if v in image_names)),
+                           state.previous_message if image_names else ())
+                    if key in checkpoints:
+                        return
+                    checkpoints.add(key)
             elif name == 'Return':
                 kind = args[-1]
                 if kind == 'ClearStack':
@@ -264,12 +395,13 @@ class Program:
             elif op[:2] == ['AreaBuffer', 'GetClickedArea2'] and sid == 19:
                 state.assign(args[1], 1)
                 state.assign(args[2], 0)
-                state.assign(('39', 'Const'), 1)
             elif op == ['System', '.', 'GameEnd']:
                 yield 'end', sid, 'game-end'
                 return
             elif name == 'SetFlag':
                 state.assign(args[0], state.value(args[1]), True)
+            elif name in ('SetValRandom', 'SetFlagRandom'):
+                raise ValueError(f'unsupported random instruction at {sid}/{ip}: {op}')
             elif name in ('SetVal', 'SetValLiteral', 'AddValSelf', *ARITH):
                 dest, src = map(state.value, args)
                 before = state.words.get(dest, 0)
@@ -300,19 +432,21 @@ class Program:
         raise ValueError(f'no choice or terminal after 200,000 instructions: {state}')
 
 
-def walk(program, completed=0, image_names=()):
+def walk(program, completed=0, image_names=(), start=20):
     """Depth-first, menu order; merge identical states at each menu."""
-    todo = [(State(completed=completed), None)]
-    seen = set()
+    todo = [(State(sid=start, completed=completed), None)]
+    seen, checkpoints = set(), set()
+    yield todo[0][0], ('scene', start, '')
     while todo:
         state, entered = todo.pop()
         if entered:
             yield state, ('option', entered[0], entered[1])
-        for event in program.advance(state, image_names):
+        for event in program.advance(state, image_names, checkpoints):
             yield state, event
             if event[0] != 'choice':
                 continue
-            key = program.snapshot(state)
+            key = (program.snapshot(state),
+                   tuple(sorted((k, v) for k, v in state.buffers.items() if v in image_names)))
             if key in seen:
                 break
             seen.add(key)
@@ -323,7 +457,6 @@ def walk(program, completed=0, image_names=()):
                     if isinstance(dest, dict):
                         new.assign(('37', 'Const'), 0)
                         new.assign(('38', 'Const'), dest[index])
-                        new.assign(('39', 'Const'), dest[index])
                     else:
                         new.assign(dest, index)
                     if new.sid == 20 and new.day == 9 and len(entries) == 5:
