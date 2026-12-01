@@ -61,6 +61,21 @@ class ReaderEpubTest(unittest.TestCase):
             combined = '\n'.join(book_text)
             for title in ('回想', '天堂之门', '画廊题词', '巢鸭睦月', '主题歌', '回看这一段', '请选择'):
                 self.assertIn(title, combined)
+            first_day, = (doc for doc in documents.values()
+                          if any(h.text == '第 1 天' for h in doc.iterfind('.//{*}h2')))
+            for options in first_day.findall('.//{*}ul'):
+                if not any('『中庭』' in ''.join(option.itertext()) for option in options):
+                    continue
+                for place in ('中庭', '图书馆', '弓道场'):
+                    option, = (item for item in options if f'『{place}』' in ''.join(item.itertext()))
+                    self.assertEqual(''.join(option.itertext()).strip(), f'『{place}』（暂不可选）')
+                    self.assertIsNone(option.find('.//{*}a'))
+                for place in ('保健室', '教室', '屋顶', '回去'):
+                    self.assertTrue(any(link.text == f'『{place}』'
+                                        for link in options.findall('.//{*}a[@href]')))
+                break
+            else:
+                self.fail('missing first-day location menu')
             videos = json.loads((ROOT / 'data' / 'cn_video_text.json').read_text(encoding='utf-8'))
             for video in videos.values():
                 self.assertIn(video['text'], combined)

@@ -259,6 +259,8 @@ def emit(script, out, max_events, illustrations=None, reader=False):
                     links = [f'[[{targets[0]}|{title}]]']
                     links.extend(f'[[{target}|另一种走向]]' for target in targets[1:])
                     append(ch, '- ' + ' · '.join(links))
+                elif key in menus and index not in menus[key][1]:
+                    append(ch, f'- {title}（暂不可选）')
                 else:
                     append(ch, f'- {title}')
             elif targets:
