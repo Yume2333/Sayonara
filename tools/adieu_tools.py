@@ -5,6 +5,7 @@
   decode-text  用精确编码规则把 data/cn_scenes_rawcodes.jsonl 重新解码为中文剧本
   jp-seen      解包日文原版 DAT/SEEN.TXT（PACL + LZ）为逐场景字节码
   coverage     按消息编号比对日文 SEEN 与中文提取，列出缺失消息
+  cn-archive   解包 1.01 汉化补丁及中文 SEEN 场景字节码
   pdt          把 PDT10 图片解码为 PNG（需要 Pillow）
 """
 import argparse
@@ -12,6 +13,8 @@ import json
 import re
 import struct
 from pathlib import Path
+
+from cn_archive import ChineseArchive
 
 ROOT = Path(__file__).resolve().parent.parent
 GAME = ROOT / '对你说再见～comment te dire adieu～'
@@ -94,20 +97,58 @@ def avg_lz(src: bytes, usz: int, step: int = 1) -> bytes:
     return bytes(out)
 
 
-def load_jp_seen():
-    data = (GAME / 'DAT' / 'SEEN.TXT').read_bytes()
-    assert data[:4] == b'PACL'
+def unpack_seen(data):
+    if data[:4] != b'PACL' or len(data) < 32:
+        raise ValueError('invalid SEEN archive header')
     n = struct.unpack_from('<I', data, 0x10)[0]
     scenes = {}
     for k in range(n):
         o = 0x20 + k * 32
         name = data[o:o + 16].split(b'\0')[0].decode()
-        off, csz, _, _ = struct.unpack_from('<4I', data, o + 16)
+        off, csz, size, _ = struct.unpack_from('<4I', data, o + 16)
         blk = data[off:off + csz]
-        assert blk[:4] == b'PACK'
-        usz = struct.unpack_from('<I', blk, 8)[0]
-        scenes[int(name[4:7])] = avg_lz(blk[16:], usz)
+        if (not re.fullmatch(r'SEEN\d{3}\.TXT', name) or len(blk) != csz
+                or csz < 16 or blk[:4] != b'PACK'):
+            raise ValueError(f'invalid SEEN archive entry {name!r}')
+        usz, packed = struct.unpack_from('<2I', blk, 8)
+        if packed != csz or usz != size:
+            raise ValueError(f'inconsistent PACK lengths for {name}')
+        payload = blk[16:]
+        if blk[4:8] == b'\0' + name[5:8].encode():
+            if not payload or any(flag != 0xff for flag in payload[::9]):
+                raise ValueError(f'invalid Chinese PACK literal flags for {name}')
+            scene = b''.join(payload[i + 1:i + 9] for i in range(0, len(payload), 9))
+            if len(scene) == usz - 1:
+                scene += b'\0'
+        elif blk[4:8] == b'\0' * 4:
+            scene = avg_lz(payload, usz)
+        else:
+            raise ValueError(f'unrecognized PACK header for {name}')
+        sid = int(name[4:7])
+        if (sid in scenes or len(scene) != size or not scene.startswith(b'TPC32')
+                or not scene.endswith(b'\0')):
+            raise ValueError(f'invalid SEEN scene {name}')
+        scenes[sid] = scene
     return scenes
+
+
+def load_jp_seen():
+    return unpack_seen((GAME / 'DAT' / 'SEEN.TXT').read_bytes())
+
+
+def cmd_cn_archive(args):
+    archive = ChineseArchive(Path(args.archive).read_bytes())
+    out = Path(args.out)
+    for path in archive.entries:
+        target = out.joinpath('resources', *path.parts)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(archive.read(path))
+    scenes = unpack_seen((out / 'resources' / 'DAT' / 'SEEN.TXT').read_bytes())
+    scene_dir = out / 'scenes'
+    scene_dir.mkdir(parents=True, exist_ok=True)
+    for sid, code in sorted(scenes.items()):
+        (scene_dir / f'SEEN{sid:03d}.bin').write_bytes(code)
+    print(f'{len(archive.entries)} resources, {len(scenes)} Chinese scenes -> {out}')
 
 
 JP_MSG = re.compile(rb'\xff(....)((?:[\x81-\x9f\xe0-\xfc][\x40-\xfc]|[\x20-\x7e])+)\x00', re.S)
@@ -213,6 +254,10 @@ def main():
     p.set_defaults(fn=cmd_jp_seen)
     p = sub.add_parser('coverage')
     p.set_defaults(fn=cmd_coverage)
+    p = sub.add_parser('cn-archive')
+    p.add_argument('--archive', default=str(GAME / 'adieu_cn.DAT'))
+    p.add_argument('--out', default=str(ROOT / 'build' / 'cn_archive'))
+    p.set_defaults(fn=cmd_cn_archive)
     p = sub.add_parser('pdt')
     p.add_argument('files', nargs='+')
     p.add_argument('--out', default=str(ROOT / 'build' / 'pdt_png'))
